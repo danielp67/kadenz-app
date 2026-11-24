@@ -5,27 +5,160 @@
     <string name="play">JOUER</string>
     <string name="private_game">PARTIE PRIVÉE</string>
     <string name="training">ENTRAÎNEMENT</string>
-    <string name="training_hint">Ligue d\'entraînement : adversaires IA, partie non classée</string>
-    <string name="online_soon_title">Bientôt disponible</string>
-    <string name="online_soon_message">Le multijoueur en ligne arrive avec l\'intégration Firebase (Phase 4). En attendant, lancez l\'Entraînement pour tester le jeu contre des adversaires IA.</string>
+    <string name="cancel">Annuler</string>
+    <string name="later">Plus tard</string>
+    <string name="connecting">Connexion…</string>
+    <string name="connection_lost">Connexion perdue. Vérifiez votre réseau.</string>
+    <string name="online_unavailable_title">Mode en ligne indisponible</string>
 
+    <!-- Réglages / à propos -->
+    <string name="settings">Réglages</string>
+    <string name="settings_tutorial">Revoir le tutoriel</string>
+    <string name="settings_name">Changer de pseudo</string>
+    <string name="settings_about">À propos</string>
+    <string name="about_message">Version %1$s\nMode en ligne : %2$s</string>
+    <string name="online_on">configuré</string>
+    <string name="online_off">non configuré</string>
+    <string name="desc_back">Retour</string>
+    <string name="desc_menu">Menu</string>
+    <string name="desc_profile">Profil</string>
+    <string name="desc_stats">Classement</string>
+    <string name="desc_settings">Réglages</string>
+
+    <!-- Pseudo -->
+    <string name="name_title">Votre pseudo</string>
+    <string name="name_message">Il sera visible par les autres joueurs (2 à 16 caractères).</string>
+    <string name="name_hint">Pseudo</string>
+    <string name="name_invalid">Pseudo invalide : 2 à 16 caractères (lettres, chiffres, espace, _ . -).</string>
+
+    <!-- Partie privée -->
+    <string name="private_title">PARTIE PRIVÉE</string>
+    <string name="private_intro">Créez une partie et partagez le code à vos amis, ou rejoignez celle d’un ami avec son code.</string>
+    <string name="create_game">CRÉER UNE PARTIE</string>
+    <string name="join_game">REJOINDRE</string>
+    <string name="code_hint">CODE</string>
+    <string name="or_separator">ou</string>
+    <string name="creating_room">Création de la partie…</string>
+    <string name="joining_room">Connexion à la partie…</string>
+    <string name="code_too_short">Le code comporte 5 caractères.</string>
+
+    <!-- Lobby -->
+    <string name="lobby_title">LOBBY</string>
+    <string name="code_label">Code de partie</string>
+    <string name="players_count">%1$d / %2$d joueurs</string>
+    <string name="you_suffix">%1$s (vous)</string>
+    <string name="status_ready">PRÊT</string>
+    <string name="status_waiting">EN ATTENTE</string>
+    <string name="status_offline">HORS LIGNE</string>
+    <string name="start">DÉMARRER</string>
+    <string name="im_ready">JE SUIS PRÊT</string>
+    <string name="not_ready">JE NE SUIS PLUS PRÊT</string>
+    <string name="share_code">PARTAGER LE CODE</string>
+    <string name="hint_need_players">Partagez le code : il faut au moins 2 joueurs.</string>
+    <string name="hint_all_ready">Tout le monde est prêt !</string>
+    <string name="hint_wait_ready">En attente que tout le monde soit prêt.</string>
+    <string name="hint_wait_host">En attente de l’hôte…</string>
+    <string name="code_copied">Code copié</string>
+    <string name="share_message">Rejoins ma partie KADENZ ! Code : %1$s</string>
+    <string name="share_title">Partager le code</string>
+    <string name="room_closed">La partie n’existe plus.</string>
+    <string name="room_unavailable">Cette partie n’est plus disponible.</string>
+
+    <!-- Recherche d'adversaires -->
+    <string name="searching_title">RECHERCHE D’ADVERSAIRES</string>
+    <string name="search_hint">Nous cherchons des joueurs de votre niveau. Plus l’attente dure, plus la recherche s’élargit.</string>
+    <string name="search_detail">Écart de niveau accepté : ±%1$d</string>
+    <string name="match_found">Adversaires trouvés !</string>
+    <string name="cancel_search">ANNULER</string>
+
+    <!-- Partie -->
     <string name="you">Vous</string>
     <string name="attack">ATTAQUE</string>
+    <string name="countdown_label">DÉBUT DE LA PARTIE DANS</string>
     <string name="deadlock">Plus de coup possible : la manche se termine au premier arrivé ou au chrono.</string>
+    <string name="waiting_result">Classement en cours…</string>
     <string name="attack_on_me">%1$s vous attaque ! +1 carte</string>
     <string name="attack_between">%1$s attaque %2$s</string>
     <string name="leave_title">Quitter la manche ?</string>
     <string name="leave_message">La manche en cours sera perdue.</string>
+    <string name="leave_message_online">Vous serez classé dernier et la manche continuera sans vous.</string>
     <string name="stay">Rester</string>
     <string name="leave">Quitter</string>
 
+    <!-- Résultat -->
+    <string name="game_over_label">FIN DE LA PARTIE</string>
     <string name="victory">VICTOIRE !</string>
-    <string name="round_over">FIN DE MANCHE</string>
+    <string name="first_place">1RE PLACE</string>
+    <string name="place_title">%1$dE PLACE</string>
     <string name="victory_subtitle">Vous avez vidé votre pile en premier.</string>
     <string name="timeout_subtitle">Temps écoulé : classement selon les cartes restantes.</string>
     <string name="someone_first">%1$s a vidé sa pile en premier.</string>
     <string name="duration_fmt">Durée : %1$02d:%2$02d</string>
-    <string name="unranked">Partie d\'entraînement : non classée</string>
+    <string name="bot_tag">(IA)</string>
+    <string name="rewards_training">Partie d’entraînement : non classée</string>
+    <string name="rewards_online">+%1$d XP  ·  +%2$d pièces</string>
+    <string name="rewards_ranked">%1$s pts de classement</string>
+    <string name="rewards_unranked">Partie non classée</string>
+    <string name="rewards_none">Aucune récompense pour cette manche</string>
+    <string name="continue_label">CONTINUER</string>
     <string name="replay">REJOUER</string>
-    <string name="menu">MENU</string>
+    <plurals name="cards_count">
+        <item quantity="one">%d carte</item>
+        <item quantity="other">%d cartes</item>
+    </plurals>
+
+    <!-- Profil / classement -->
+    <string name="profile_title">PROFIL</string>
+    <string name="level_fmt">Niveau %1$d</string>
+    <string name="xp_fmt">%1$d XP</string>
+    <string name="rating_fmt">%1$d pts</string>
+    <string name="stat_games">Parties</string>
+    <string name="stat_wins">Victoires</string>
+    <string name="stat_coins">Pièces</string>
+    <string name="league_bronze">Bronze</string>
+    <string name="league_argent">Argent</string>
+    <string name="league_or">Or</string>
+    <string name="league_platine">Platine</string>
+    <string name="league_diamant">Diamant</string>
+    <string name="leaderboard_title">CLASSEMENT</string>
+    <string name="season_fmt">Saison %1$s</string>
+    <string name="leaderboard_empty">Aucun joueur classé pour l’instant. Soyez le premier !</string>
+
+    <!-- Tutoriel -->
+    <string name="tutorial_title">TUTORIEL</string>
+    <string name="tuto_offer_title">Nouveau sur KADENZ ?</string>
+    <string name="tuto_offer_message">Le tutoriel interactif vous apprend les règles en 2 minutes, en jouant.</string>
+    <string name="tuto_offer_yes">Faire le tutoriel</string>
+    <string name="tuto_step">%1$d / %2$d</string>
+    <string name="tuto_next">SUIVANT</string>
+    <string name="tuto_play">JOUER</string>
+    <string name="tuto_skip">PASSER</string>
+    <string name="tuto_attack_done">Alex reçoit une carte de plus à vider !</string>
+
+    <string name="tuto_goal_title">Votre objectif</string>
+    <string name="tuto_goal_text">Videz votre Pile Principale (en haut à gauche) avant vos adversaires. Chacun joue sur son propre plateau : personne ne peut vous voler une carte.</string>
+    <string name="tuto_foundation1_title">Les Fondations</string>
+    <string name="tuto_foundation1_text">En haut à droite, 4 Fondations montent par couleur : 1, puis 2, puis 3… Touchez le 1 Onde de votre pile pour l’envoyer en Fondation.</string>
+    <string name="tuto_foundation2_title">La suite</string>
+    <string name="tuto_foundation2_text">Le 2 Onde est maintenant la carte suivante dans l’ordre. Touchez-le.</string>
+    <string name="tuto_tableau_title">Le Tableau</string>
+    <string name="tuto_tableau_text">Ce 4 Feu ne peut pas monter. Touchez-le : les places possibles s’éclairent. Posez-le sur le 5 du Tableau : on empile en ordre décroissant, la couleur n’a pas d’importance.</string>
+    <string name="tuto_combo_title">Combo !</string>
+    <string name="tuto_combo_text">3 cartes posées d’affilée sans piocher forment un combo : il charge la jauge d’attaque, en bas de l’écran.</string>
+    <string name="tuto_draw_title">Bloqué ?</string>
+    <string name="tuto_draw_text">Le 8 Astre n’a aucune place pour l’instant. Touchez le Stock (la pile « K ») pour piocher une carte.</string>
+    <string name="tuto_waste_title">La Défausse</string>
+    <string name="tuto_waste_text">La carte piochée apparaît à côté du Stock. Le 3 Onde peut monter en Fondation : touchez-le.</string>
+    <string name="tuto_attack_title">L’attaque</string>
+    <string name="tuto_attack_text">Jauge pleine ! Touchez ATTAQUE : l’adversaire en tête reçoit une carte de plus à vider. (En vrai, il faut 3 combos pour la remplir ; ici, elle vous est offerte.)</string>
+    <string name="tuto_draw2_title">Piochez encore</string>
+    <string name="tuto_draw2_text">Il reste des cartes à jouer. Piochez une nouvelle carte.</string>
+    <string name="tuto_tableau2_title">Poser un 9</string>
+    <string name="tuto_tableau2_text">Le 9 Foudre se pose sur le 10 Astre du Tableau, un cran en dessous. Touchez-le, puis la colonne.</string>
+    <string name="tuto_tableau3_title">Dégager la pile</string>
+    <string name="tuto_tableau3_text">Le 8 Astre peut maintenant se poser sur le 9 Foudre. Touchez-le, puis la colonne.</string>
+    <string name="tuto_last_title">La dernière carte</string>
+    <string name="tuto_last_text">Il ne reste que le 4 Onde : il monte en Fondation. Videz votre pile !</string>
+    <string name="tuto_done_title">Bravo !</string>
+    <string name="tuto_done_text">La manche s’arrête dès qu’un joueur vide sa pile, ou après 4 minutes : les autres sont alors classés selon leurs cartes restantes. À vous de jouer !</string>
 </resources>

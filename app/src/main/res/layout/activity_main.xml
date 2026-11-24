@@ -1,66 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/kadenz_bg"
-    android:fitsSystemWindows="true"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:paddingStart="32dp"
-    android:paddingEnd="32dp"
-    android:paddingBottom="24dp">
+    android:background="@color/kadenz_bg">
 
-    <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2"/>
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_topo"/>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-black"
-        android:letterSpacing="0.18"
-        android:text="@string/app_name"
-        android:textColor="@color/kadenz_text"
-        android:textSize="44sp"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="28dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="12dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:fontFamily="sans-serif-medium"
-        android:letterSpacing="0.2"
-        android:text="@string/tagline"
-        android:textColor="@color/kadenz_teal"
-        android:textSize="11sp"/>
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2"/>
 
-    <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <ImageView
+            android:id="@+id/logo"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/logo_wordmark"/>
 
-    <Button
-        android:id="@+id/btnPlay"
-        android:layout_width="match_parent" android:layout_height="56dp" android:textAllCaps="true" android:fontFamily="sans-serif-medium" android:textSize="15sp" android:letterSpacing="0.1"
-        android:background="@drawable/bg_btn_primary"
-        android:text="@string/play"
-        android:textColor="#FFFFFF"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:letterSpacing="0.3"
+            android:tag="medium"
+            android:text="@string/tagline"
+            android:textColor="@color/kadenz_teal"
+            android:textSize="10sp"/>
 
-    <Button
-        android:id="@+id/btnPrivate"
-        android:layout_width="match_parent" android:layout_height="56dp" android:textAllCaps="true" android:fontFamily="sans-serif-medium" android:textSize="15sp" android:letterSpacing="0.1"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/bg_btn_secondary"
-        android:text="@string/private_game"
-        android:textColor="@color/kadenz_text"/>
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
 
-    <Button
-        android:id="@+id/btnTraining"
-        android:layout_width="match_parent" android:layout_height="56dp" android:textAllCaps="true" android:fontFamily="sans-serif-medium" android:textSize="15sp" android:letterSpacing="0.1"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/bg_btn_secondary"
-        android:text="@string/training"
-        android:textColor="@color/kadenz_text"/>
+        <Button
+            android:id="@+id/btnPlay"
+            style="@style/Kadenz.Button.Primary"
+            android:text="@string/play"/>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:text="@string/training_hint"
-        android:textColor="@color/kadenz_text_dim"
-        android:textSize="12sp"/>
-</LinearLayout>
+        <Button
+            android:id="@+id/btnPrivate"
+            style="@style/Kadenz.Button.Secondary"
+            android:layout_marginTop="12dp"
+            android:text="@string/private_game"/>
+
+        <Button
+            android:id="@+id/btnTraining"
+            style="@style/Kadenz.Button.Secondary"
+            android:layout_marginTop="12dp"
+            android:text="@string/training"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnProfile"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_profile"
+                android:src="@drawable/ic_profile"/>
+
+            <ImageButton
+                android:id="@+id/btnStats"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="32dp"
+                android:layout_marginEnd="32dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_stats"
+                android:src="@drawable/ic_stats"/>
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_settings"
+                android:src="@drawable/ic_settings"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

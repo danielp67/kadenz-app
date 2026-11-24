@@ -150,9 +150,13 @@ public final class LocalTrainingNetwork implements GameNetwork {
         remaining.put(playerId, cardsRemaining);
     }
 
-    @Override public void sendFinished(String playerId, long gameTimeMs) {
+    @Override public void sendFinished(String playerId, long gameTimeMs, FinishProof proof) {
         finished.add(playerId);
     }
+
+    @Override public void requestFinalize() { /* local : GameSession clôt elle-même la manche */ }
+
+    @Override public boolean isAuthoritative() { return false; }
 
     @Override public void sendAttack(String fromId, String toId) {
         if (stopped) return;

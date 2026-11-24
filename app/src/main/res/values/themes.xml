@@ -13,4 +13,28 @@
         <item name="android:background">@color/kadenz_surface</item>
         <item name="colorAccent">@color/kadenz_teal</item>
     </style>
+
+    <!-- Boutons de la DA : coins arrondis, majuscules, espacement des lettres -->
+    <style name="Kadenz.Button" parent="Widget.AppCompat.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:tag">bold</item>
+    </style>
+    <style name="Kadenz.Button.Primary">
+        <item name="android:background">@drawable/bg_btn_primary</item>
+        <item name="android:textColor">@color/btn_text</item>
+    </style>
+    <style name="Kadenz.Button.Secondary">
+        <item name="android:background">@drawable/bg_btn_secondary</item>
+        <item name="android:textColor">@color/btn_text_light</item>
+    </style>
+    <style name="Kadenz.Button.Teal">
+        <item name="android:background">@drawable/bg_btn_teal</item>
+        <item name="android:textColor">@color/btn_text_dark</item>
+    </style>
 </resources>

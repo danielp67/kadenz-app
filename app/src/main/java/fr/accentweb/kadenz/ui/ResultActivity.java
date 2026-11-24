@@ -1,9 +1,10 @@
 package fr.accentweb.kadenz.ui;
 
 import android.content.Intent;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -13,14 +14,19 @@ import fr.accentweb.kadenz.R;
 
 import java.util.Locale;
 
-/** Fin de partie (DA : VICTOIRE ! + classement). Les résultats contre IA sont toujours indiqués "non classés". */
+/** Fin de partie (DA) : médaillon, VICTOIRE !, classement et récompenses. Un résultat contre IA est toujours "non classé". */
 public class ResultActivity extends AppCompatActivity {
     public static final String EXTRA_NAMES = "names";
     public static final String EXTRA_REMAINING = "remaining";
     public static final String EXTRA_BOTS = "bots";
     public static final String EXTRA_FINISHED = "finished";
     public static final String EXTRA_MINE = "mine";
+    public static final String EXTRA_DELTAS = "deltas";
+    public static final String EXTRA_XP = "xp";
+    public static final String EXTRA_COINS = "coins";
     public static final String EXTRA_WON = "won";
+    public static final String EXTRA_RANKED = "ranked";
+    public static final String EXTRA_ONLINE = "online";
     public static final String EXTRA_TIMED_OUT = "timedOut";
     public static final String EXTRA_DURATION = "duration";
 
@@ -34,14 +40,25 @@ public class ResultActivity extends AppCompatActivity {
         boolean[] bots = in.getBooleanArrayExtra(EXTRA_BOTS);
         boolean[] finished = in.getBooleanArrayExtra(EXTRA_FINISHED);
         boolean[] mine = in.getBooleanArrayExtra(EXTRA_MINE);
+        int[] deltas = in.getIntArrayExtra(EXTRA_DELTAS);
+        int[] xp = in.getIntArrayExtra(EXTRA_XP);
+        int[] coins = in.getIntArrayExtra(EXTRA_COINS);
         boolean won = in.getBooleanExtra(EXTRA_WON, false);
+        boolean ranked = in.getBooleanExtra(EXTRA_RANKED, false);
+        boolean online = in.getBooleanExtra(EXTRA_ONLINE, false);
         boolean timedOut = in.getBooleanExtra(EXTRA_TIMED_OUT, false);
         long duration = in.getLongExtra(EXTRA_DURATION, 0);
-        if (names == null || remaining == null || bots == null || finished == null || mine == null) { finish(); return; }
+        if (names == null || remaining == null || bots == null || finished == null || mine == null
+                || deltas == null || xp == null || coins == null) { finish(); return; }
 
+        int myRank = 0;
+        for (int i = 0; i < mine.length; i++) if (mine[i]) myRank = i;
+
+        ((VictoryBadgeView) findViewById(R.id.badge)).setState(won, myRank);
         TextView title = findViewById(R.id.tvResultTitle);
         TextView subtitle = findViewById(R.id.tvResultSubtitle);
-        title.setText(won ? R.string.victory : R.string.round_over);
+        title.setText(won ? getString(R.string.victory)
+                : myRank == 0 ? getString(R.string.first_place) : getString(R.string.place_title, myRank + 1));
         title.setTextColor(won ? Palette.GOLD : Palette.TEXT);
         if (won) subtitle.setText(R.string.victory_subtitle);
         else if (timedOut) subtitle.setText(R.string.timeout_subtitle);
@@ -52,42 +69,44 @@ public class ResultActivity extends AppCompatActivity {
                 String.format(Locale.FRANCE, getString(R.string.duration_fmt), sec / 60, sec % 60));
 
         LinearLayout list = findViewById(R.id.rankingList);
-        float dp = getResources().getDisplayMetrics().density;
+        LayoutInflater inflater = LayoutInflater.from(this);
         for (int i = 0; i < names.length; i++) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding((int) (12 * dp), (int) (10 * dp), (int) (12 * dp), (int) (10 * dp));
-            if (mine[i]) row.setBackgroundColor(Palette.SURFACE_2);
-
-            row.addView(cell(String.valueOf(i + 1), 32, Palette.TEXT_DIM, false, dp, 0));
-            String label = names[i] + (bots[i] ? "  (IA)" : "");
-            row.addView(cell(label, 0, mine[i] ? Palette.TEAL : Palette.TEXT, mine[i], dp, 1));
+            View row = inflater.inflate(R.layout.item_result_row, list, false);
+            ((TextView) row.findViewById(R.id.tvRank)).setText(String.valueOf(i + 1));
+            ((AvatarView) row.findViewById(R.id.avatar)).set(names[i], Palette.AVATARS[i % Palette.AVATARS.length]);
+            TextView name = row.findViewById(R.id.tvName);
+            name.setText(names[i] + (bots[i] ? "  " + getString(R.string.bot_tag) : ""));
+            name.setTextColor(mine[i] ? Palette.TEAL : Palette.TEXT);
+            row.findViewById(R.id.ivCrown).setVisibility(i == 0 && finished[i] ? View.VISIBLE : View.GONE);
             int rem = finished[i] ? 0 : remaining[i];
-            row.addView(cell(rem + (rem > 1 ? " cartes" : " carte"), 0, Palette.TEXT_DIM, false, dp, 0));
+            ((TextView) row.findViewById(R.id.tvRemaining)).setText(
+                    getResources().getQuantityString(R.plurals.cards_count, rem, rem));
+            if (mine[i]) row.setBackgroundColor(Palette.SURFACE_2);
+            Fonts.apply(row);
             list.addView(row);
         }
 
-        findViewById(R.id.btnReplay).setOnClickListener(v -> {
-            startActivity(new Intent(this, GameActivity.class));
-            finish();
-        });
-        findViewById(R.id.btnMenu).setOnClickListener(v -> {
+        TextView rewards = findViewById(R.id.tvRewards);
+        if (!online) {
+            rewards.setText(R.string.rewards_training);
+        } else {
+            String s = (xp[myRank] > 0 || coins[myRank] > 0)
+                    ? getString(R.string.rewards_online, xp[myRank], coins[myRank]) : getString(R.string.rewards_none);
+            if (ranked) s = getString(R.string.rewards_ranked, deltas[myRank] > 0 ? "+" + deltas[myRank] : String.valueOf(deltas[myRank])) + "  ·  " + s;
+            else s = s + "\n" + getString(R.string.rewards_unranked);
+            rewards.setText(s);
+        }
+
+        findViewById(R.id.btnContinue).setOnClickListener(v -> {
             Intent home = new Intent(this, MainActivity.class);
             home.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(home);
             finish();
         });
-    }
+        View replay = findViewById(R.id.btnReplay);
+        replay.setVisibility(online ? View.GONE : View.VISIBLE);
+        replay.setOnClickListener(v -> { startActivity(new Intent(this, GameActivity.class)); finish(); });
 
-    private TextView cell(String text, int widthDp, int color, boolean bold, float dp, float weight) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextColor(color);
-        t.setTextSize(15);
-        t.setTypeface(Typeface.create("sans-serif-medium", bold ? Typeface.BOLD : Typeface.NORMAL));
-        int w = widthDp > 0 ? (int) (widthDp * dp) : (weight > 0 ? 0 : LinearLayout.LayoutParams.WRAP_CONTENT);
-        t.setLayoutParams(new LinearLayout.LayoutParams(w, LinearLayout.LayoutParams.WRAP_CONTENT, weight));
-        return t;
+        Fonts.apply(findViewById(android.R.id.content));
     }
 }

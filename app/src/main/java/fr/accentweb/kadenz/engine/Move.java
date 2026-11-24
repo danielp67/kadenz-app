@@ -22,6 +22,17 @@ public final class Move {
         return new Move(s, s == Source.TABLEAU ? sourceIndex : -1, Target.TABLEAU, column);
     }
 
+    @Override public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Move)) return false;
+        Move m = (Move) o;
+        return source == m.source && sourceIndex == m.sourceIndex && target == m.target && targetIndex == m.targetIndex;
+    }
+
+    @Override public int hashCode() {
+        return ((source.ordinal() * 31 + sourceIndex) * 31 + target.ordinal()) * 31 + targetIndex;
+    }
+
     @Override public String toString() {
         return source + (sourceIndex >= 0 ? "#" + sourceIndex : "") + " -> " + target + "#" + targetIndex;
     }

@@ -18,10 +18,11 @@ import java.util.Map;
  * Une manche vue par le joueur local : fait le lien entre son moteur de jeu, le réseau et l'interface.
  * Pur Java (horloge injectée) => testable sans téléphone.
  *
- * Règles de fin de manche (51.7 / 51.11) :
- *  - la manche s'arrête dès qu'UN joueur vide sa Pile Principale ;
- *  - ou à l'expiration du timeout si personne n'a fini ;
- *  - classement : les finisseurs d'abord (temps de jeu logique), puis cartes restantes.
+ * Fin de manche (51.7 / 51.11) :
+ *  - la manche s'arrête dès qu'UN joueur vide sa Pile Principale, ou au timeout si personne n'a fini ;
+ *  - réseau local : la session calcule elle-même le classement ;
+ *  - réseau autoritaire (en ligne) : la session GÈLE le plateau et attend le classement officiel du serveur
+ *    (onResult). Si le serveur ne répond pas à temps, un classement local provisoire est affiché.
  */
 public final class GameSession implements GameNetwork.Listener {
 
@@ -30,6 +31,9 @@ public final class GameSession implements GameNetwork.Listener {
         void onAttackEvent(String fromName, String toName, boolean targetsMe);
         void onRoundEnded(RoundResult result);
     }
+
+    /** Au-delà, on affiche un classement local provisoire si le serveur n'a pas répondu. */
+    public static final long RESULT_WAIT_MS = 10_000L;
 
     private static final class Entry {
         final PlayerInfo info;
@@ -46,11 +50,15 @@ public final class GameSession implements GameNetwork.Listener {
     private final Clock clock;
     private final Listener listener;
     private final Map<String, Entry> entries = new LinkedHashMap<>();
+    private final MoveLog log = new MoveLog();
 
     private boolean running;
+    private boolean waiting;          // plateau gelé, on attend le classement officiel
     private boolean ended;
     private boolean timedOut;
     private long startMs;
+    private long frozenElapsed = -1;
+    private long waitingSince;
     private long lastAttackAt = Long.MIN_VALUE / 2;
 
     public GameSession(long seed, PlayerInfo me, List<PlayerInfo> everyone, GameEngine engine,
@@ -62,30 +70,43 @@ public final class GameSession implements GameNetwork.Listener {
 
     // ------------------------------------------------------------------ cycle de vie
 
-    public void start() {
+    /** Départ immédiat (entraînement). */
+    public void start() { startAt(clock.nowMs()); }
+
+    /** Départ à un instant donné de l'horloge de la session (en ligne : l'instant fixé par le serveur). */
+    public void startAt(long startMs) {
+        this.startMs = startMs;
         running = true;
-        startMs = clock.nowMs();
         net.start(this);
         net.sendProgress(me.id, engine.cardsRemaining(), 0);
         listener.onStateChanged();
     }
 
-    public boolean isRunning() { return running; }
-    public long elapsedMs()    { return running || ended ? clock.nowMs() - startMs : 0; }
+    public boolean isRunning()          { return running; }
+    public boolean isWaitingForResult() { return waiting; }
+    public boolean isOver()             { return ended; }
 
-    /** À appeler régulièrement (UI) : applique le timeout de manche. */
+    public long elapsedMs() {
+        if (frozenElapsed >= 0) return frozenElapsed;
+        if (!running && !waiting && !ended) return 0;
+        return Math.max(0, clock.nowMs() - startMs);
+    }
+
+    /** À appeler régulièrement (UI) : chrono de manche et délai de secours. */
     public void tick() {
         if (running && elapsedMs() >= GameConfig.ROUND_TIMEOUT_MS) {
             timedOut = true;
-            endRound();
+            if (net.isAuthoritative()) { net.requestFinalize(); beginWaiting(); }
+            else endRound(null);
+        } else if (waiting && !ended && clock.nowMs() - waitingSince >= RESULT_WAIT_MS) {
+            endRound(null);   // le serveur ne répond pas : classement local provisoire
         }
     }
 
     /** Le joueur quitte la manche : on coupe tout sans produire de classement. */
     public void abort() {
-        if (!running) return;
-        running = false;
-        ended = true;
+        if (ended) return;
+        running = false; waiting = false; ended = true;
         net.stop();
     }
 
@@ -95,14 +116,16 @@ public final class GameSession implements GameNetwork.Listener {
         if (!running) return false;
         MoveResult r = engine.apply(move);
         if (!r.success) { listener.onStateChanged(); return false; }
+        log.addMove(move);
         Entry mine = entries.get(me.id);
         mine.remaining = engine.cardsRemaining();
         net.sendProgress(me.id, mine.remaining, elapsedMs());
         if (r.finished) {
             mine.finished = true;
             mine.finishedAt = elapsedMs();
-            net.sendFinished(me.id, mine.finishedAt);
-            endRound();
+            net.sendFinished(me.id, mine.finishedAt,
+                    new FinishProof(log.size(), log.encode(), engine.malusReceived()));
+            if (net.isAuthoritative()) beginWaiting(); else endRound(null);
             return true;
         }
         listener.onStateChanged();
@@ -111,7 +134,7 @@ public final class GameSession implements GameNetwork.Listener {
 
     public void draw() {
         if (!running) return;
-        engine.draw();
+        if (engine.draw()) log.addDraw();
         listener.onStateChanged();
     }
 
@@ -131,7 +154,8 @@ public final class GameSession implements GameNetwork.Listener {
         if (!engine.tryConsumeAttack()) return false;
         lastAttackAt = elapsedMs();
         net.sendAttack(me.id, target);
-        listener.onAttackEvent(me.name, entries.get(target).info.name, false);
+        // En ligne, l'événement revient du serveur : on ne l'annonce pas deux fois.
+        if (!net.isAuthoritative()) listener.onAttackEvent(me.name, entries.get(target).info.name, false);
         listener.onStateChanged();
         return true;
     }
@@ -151,7 +175,7 @@ public final class GameSession implements GameNetwork.Listener {
         Entry e = entries.get(playerId);
         if (e == null || playerId.equals(me.id)) return;
         e.remaining = cardsRemaining;
-        if (running) listener.onStateChanged();
+        if (running || waiting) listener.onStateChanged();
     }
 
     @Override public void onFinished(String playerId, long gameTimeMs) {
@@ -160,7 +184,7 @@ public final class GameSession implements GameNetwork.Listener {
         e.finished = true;
         e.finishedAt = gameTimeMs;
         e.remaining = 0;
-        endRound();
+        if (net.isAuthoritative()) beginWaiting(); else endRound(null);
     }
 
     @Override public void onAttack(String fromId, String toId) {
@@ -179,18 +203,48 @@ public final class GameSession implements GameNetwork.Listener {
         listener.onStateChanged();
     }
 
-    // ------------------------------------------------------------------ fin de manche
-
-    private void endRound() {
-        if (!running) return;
-        running = false;
-        ended = true;
-        entries.get(me.id).remaining = engine.cardsRemaining();
-        net.stop();
-        listener.onRoundEnded(buildResult());
+    @Override public void onResult(FinalResult result) {
+        if (ended) return;
+        endRound(result);
     }
 
-    private RoundResult buildResult() {
+    // ------------------------------------------------------------------ fin de manche
+
+    /** Gèle le plateau et attend le classement officiel. */
+    private void beginWaiting() {
+        if (!running) return;
+        frozenElapsed = clock.nowMs() - startMs;
+        running = false;
+        waiting = true;
+        waitingSince = clock.nowMs();
+        entries.get(me.id).remaining = engine.cardsRemaining();
+        listener.onStateChanged();
+    }
+
+    private void endRound(FinalResult official) {
+        if (ended) return;
+        if (frozenElapsed < 0) frozenElapsed = Math.max(0, clock.nowMs() - startMs);
+        running = false; waiting = false; ended = true;
+        entries.get(me.id).remaining = engine.cardsRemaining();
+        net.stop();
+        listener.onRoundEnded(official != null ? fromOfficial(official) : buildLocalResult());
+    }
+
+    private RoundResult fromOfficial(FinalResult res) {
+        List<RoundResult.Row> rows = new ArrayList<>();
+        int myRank = 0;
+        for (FinalResult.Entry fe : res.ranking) {
+            Entry e = entries.get(fe.id);
+            if (e == null) continue;
+            boolean isMe = e.info.id.equals(me.id);
+            if (isMe) myRank = rows.size();
+            rows.add(new RoundResult.Row(e.info.id, e.info.name, e.info.isBot, isMe,
+                    fe.cardsRemaining, fe.finished, fe.finishedAtMs, fe.ratingDelta, fe.xp, fe.coins));
+        }
+        return new RoundResult(rows, res.timedOut, res.durationMs, myRank, res.ranked);
+    }
+
+    private RoundResult buildLocalResult() {
         List<Entry> list = new ArrayList<>(entries.values());
         Collections.sort(list, new Comparator<Entry>() {
             @Override public int compare(Entry a, Entry b) {
@@ -208,7 +262,7 @@ public final class GameSession implements GameNetwork.Listener {
             rows.add(new RoundResult.Row(e.info.id, e.info.name, e.info.isBot, isMe,
                     e.remaining, e.finished, e.finishedAt));
         }
-        return new RoundResult(rows, timedOut, elapsedMs(), myRank);
+        return new RoundResult(rows, timedOut, Math.max(0, frozenElapsed), myRank, false);
     }
 
     // ------------------------------------------------------------------ lecture pour l'UI

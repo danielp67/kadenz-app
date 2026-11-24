@@ -5,7 +5,6 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.Typeface;
 import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
@@ -55,6 +54,10 @@ public class BoardView extends View {
     private final RectF flashRect = new RectF();
     private long flashUntil;
 
+    // Guide du tutoriel : met en évidence (en pulsant) le coup attendu
+    private Move guideMove;
+    private boolean guideDraw;
+
     public BoardView(Context c) { this(c, null); }
 
     public BoardView(Context c, AttributeSet a) {
@@ -66,6 +69,9 @@ public class BoardView extends View {
 
     public void setEngine(GameEngine e) { engine = e; clearSelection(); invalidate(); }
     public void setListener(Listener l) { listener = l; }
+    /** Tutoriel : surligne la carte à jouer et sa destination (ou le Stock si drawStock). Passer (null, false) pour éteindre. */
+    public void setGuide(Move expected, boolean drawStock) { guideMove = expected; guideDraw = drawStock; invalidate(); }
+
     public void setInputEnabled(boolean enabled) { inputEnabled = enabled; if (!enabled) clearSelection(); invalidate(); }
 
     // ------------------------------------------------------------------ mise en page
@@ -125,6 +131,40 @@ public class BoardView extends View {
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3 * dp); p.setColor(Palette.CORAL);
             c.drawRoundRect(flashRect, 8 * dp, 8 * dp, p);
         }
+
+        if (guideMove != null || guideDraw) {
+            drawGuide(c);
+            postInvalidateOnAnimation();       // anime la pulsation
+        }
+    }
+
+    private void drawGuide(Canvas c) {
+        float pulse = (float) (0.5 + 0.5 * Math.sin(SystemClock.uptimeMillis() / 220.0));
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth((3f + 1.5f * pulse) * dp);
+        p.setColor((Palette.GOLD & 0x00FFFFFF) | ((int) (110 + 145 * pulse) << 24));
+        if (guideDraw) c.drawRoundRect(stockR, 8 * dp, 8 * dp, p);
+        if (guideMove != null) {
+            RectF src = sourceRect(guideMove.source, guideMove.sourceIndex);
+            RectF dst = targetRect(guideMove);
+            if (src != null) c.drawRoundRect(src, 8 * dp, 8 * dp, p);
+            if (dst != null) c.drawRoundRect(dst, 8 * dp, 8 * dp, p);
+        }
+    }
+
+    private RectF sourceRect(Move.Source s, int idx) {
+        switch (s) {
+            case MAIN:  return new RectF(mainR);
+            case WASTE: return new RectF(wasteR);
+            default:    return engine.tableauColumn(idx).isEmpty() ? null : topCardRectCopy(idx);
+        }
+    }
+
+    private RectF targetRect(Move m) {
+        if (m.target == Move.Target.FOUNDATION) return new RectF(foundR[m.targetIndex]);
+        return engine.tableauColumn(m.targetIndex).isEmpty()
+                ? new RectF(colR[m.targetIndex].left, colR[m.targetIndex].top, colR[m.targetIndex].right, colR[m.targetIndex].top + cardH)
+                : topCardRectCopy(m.targetIndex);
     }
 
     private void drawPiles(Canvas c) {
@@ -268,7 +308,7 @@ public class BoardView extends View {
 
     private void text(Canvas c, String s, float x, float cy, float size, int color, boolean bold, Paint.Align align) {
         p.setStyle(Paint.Style.FILL); p.setColor(color); p.setTextSize(size); p.setTextAlign(align);
-        p.setTypeface(bold ? Typeface.create("sans-serif-medium", Typeface.BOLD) : Typeface.create("sans-serif", Typeface.NORMAL));
+        p.setTypeface(Fonts.get(getContext(), bold ? "bold" : "regular"));
         c.drawText(s, x, cy - (p.ascent() + p.descent()) / 2f, p);
     }
 

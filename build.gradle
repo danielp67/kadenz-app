@@ -1,4 +1,6 @@
 // Fichier racine : les versions des plugins sont déclarées ici.
 plugins {
     id 'com.android.application' version '9.1.1' apply false
+    // Plugin Firebase : n'est appliqué que si app/google-services.json existe (voir app/build.gradle)
+    id 'com.google.gms.google-services' version '4.6.0' apply false
 }

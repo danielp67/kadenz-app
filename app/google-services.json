@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "52484981790",
+    "firebase_url": "https://kadenz-online-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "kadenz-online",
+    "storage_bucket": "kadenz-online.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:52484981790:android:22e4d434aa5c9092451a0f",
+        "android_client_info": {
+          "package_name": "fr.accentweb.kadenz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAsDvU-TY8OK4YuMAOEH4MtZaBi-X9aKXU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

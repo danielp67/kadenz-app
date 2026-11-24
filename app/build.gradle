@@ -2,6 +2,13 @@ plugins {
     id 'com.android.application'
 }
 
+// Firebase : le plugin n'est appliqué que si le fichier de configuration est présent.
+// Sans app/google-services.json, l'app compile et fonctionne quand même (tutoriel + entraînement),
+// et les modes en ligne affichent "non configuré". Voir kadenz-back/README.md pour l'obtenir.
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
 android {
     namespace 'fr.accentweb.kadenz'
     compileSdk 36
@@ -10,8 +17,16 @@ android {
         applicationId "fr.accentweb.kadenz"
         minSdk 24
         targetSdk 36
-        versionCode 1
-        versionName "0.1.0"
+        versionCode 2
+        versionName "0.2.0"
+
+        // Pour développer contre l'émulateur Firebase :  ./gradlew installDebug -PkadenzEmulator=true
+        // (l'émulateur Android joint votre PC via 10.0.2.2)
+        buildConfigField "boolean", "USE_EMULATOR", project.hasProperty('kadenzEmulator') ? "true" : "false"
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
@@ -30,10 +45,12 @@ android {
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
 
-    // Phase 4 (multijoueur en ligne) : à ajouter le moment venu
-    // implementation platform('com.google.firebase:firebase-bom:33.5.1')
-    // implementation 'com.google.firebase:firebase-database'
-    // implementation 'com.google.firebase:firebase-auth'
+    // Firebase (multijoueur en ligne). Les versions sont gérées par le BoM.
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-database'
+    implementation 'com.google.firebase:firebase-functions'
 
     testImplementation 'junit:junit:4.13.2'
 }

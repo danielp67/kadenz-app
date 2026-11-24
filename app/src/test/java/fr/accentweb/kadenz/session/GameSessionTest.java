@@ -2,6 +2,8 @@ package fr.accentweb.kadenz.session;
 
 import static org.junit.Assert.*;
 
+import fr.accentweb.kadenz.engine.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -26,8 +28,10 @@ public class GameSessionTest {
         boolean stopped;
         @Override public void start(Listener l) {}
         @Override public void sendProgress(String id, int r, long t) {}
-        @Override public void sendFinished(String id, long t) {}
+        @Override public void sendFinished(String id, long t, FinishProof proof) {}
         @Override public void sendAttack(String from, String to) { attacks.add(from + ">" + to); }
+        @Override public void requestFinalize() {}
+        @Override public boolean isAuthoritative() { return false; }
         @Override public void stop() { stopped = true; }
     }
 

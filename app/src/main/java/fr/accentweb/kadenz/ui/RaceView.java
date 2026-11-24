@@ -5,7 +5,6 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -34,8 +33,9 @@ public class RaceView extends View {
     }
 
     public void setRows(List<RoundResult.Row> newRows) {
+        boolean sizeChanged = newRows.size() != rows.size();
         this.rows = newRows;
-        requestLayout();
+        if (sizeChanged) requestLayout();      // la hauteur ne change que si le nombre de joueurs change
         invalidate();
     }
 
@@ -116,7 +116,7 @@ public class RaceView extends View {
         p.setColor(color);
         p.setTextSize(size);
         p.setTextAlign(align);
-        p.setTypeface(bold ? Typeface.create("sans-serif-medium", Typeface.BOLD) : Typeface.create("sans-serif", Typeface.NORMAL));
+        p.setTypeface(Fonts.get(getContext(), bold ? "bold" : "regular"));
         c.drawText(s, x, cy - (p.ascent() + p.descent()) / 2f, p);
     }
 }

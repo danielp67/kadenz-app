@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Kadenz" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/kadenz_bg</item>
+        <item name="android:statusBarColor">@color/kadenz_bg</item>
+        <item name="android:navigationBarColor">@color/kadenz_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColor">@color/kadenz_text</item>
+        <item name="colorAccent">@color/kadenz_teal</item>
+        <item name="alertDialogTheme">@style/Theme.Kadenz.Dialog</item>
+    </style>
+    <style name="Theme.Kadenz.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:background">@color/kadenz_surface</item>
+        <item name="colorAccent">@color/kadenz_teal</item>
+    </style>
+</resources>

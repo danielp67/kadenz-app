@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/kadenz_bg"
+    android:fitsSystemWindows="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp"
+    android:paddingBottom="24dp">
+
+    <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:letterSpacing="0.18"
+        android:text="@string/app_name"
+        android:textColor="@color/kadenz_text"
+        android:textSize="44sp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.2"
+        android:text="@string/tagline"
+        android:textColor="@color/kadenz_teal"
+        android:textSize="11sp"/>
+
+    <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+
+    <Button
+        android:id="@+id/btnPlay"
+        android:layout_width="match_parent" android:layout_height="56dp" android:textAllCaps="true" android:fontFamily="sans-serif-medium" android:textSize="15sp" android:letterSpacing="0.1"
+        android:background="@drawable/bg_btn_primary"
+        android:text="@string/play"
+        android:textColor="#FFFFFF"/>
+
+    <Button
+        android:id="@+id/btnPrivate"
+        android:layout_width="match_parent" android:layout_height="56dp" android:textAllCaps="true" android:fontFamily="sans-serif-medium" android:textSize="15sp" android:letterSpacing="0.1"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_btn_secondary"
+        android:text="@string/private_game"
+        android:textColor="@color/kadenz_text"/>
+
+    <Button
+        android:id="@+id/btnTraining"
+        android:layout_width="match_parent" android:layout_height="56dp" android:textAllCaps="true" android:fontFamily="sans-serif-medium" android:textSize="15sp" android:letterSpacing="0.1"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_btn_secondary"
+        android:text="@string/training"
+        android:textColor="@color/kadenz_text"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/training_hint"
+        android:textColor="@color/kadenz_text_dim"
+        android:textSize="12sp"/>
+</LinearLayout>

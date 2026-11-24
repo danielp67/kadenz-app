@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KADENZ</string>
+    <string name="tagline">JOUEZ. RÉFLÉCHISSEZ. DEVANCEZ.</string>
+    <string name="play">JOUER</string>
+    <string name="private_game">PARTIE PRIVÉE</string>
+    <string name="training">ENTRAÎNEMENT</string>
+    <string name="training_hint">Ligue d\'entraînement : adversaires IA, partie non classée</string>
+    <string name="online_soon_title">Bientôt disponible</string>
+    <string name="online_soon_message">Le multijoueur en ligne arrive avec l\'intégration Firebase (Phase 4). En attendant, lancez l\'Entraînement pour tester le jeu contre des adversaires IA.</string>
+
+    <string name="you">Vous</string>
+    <string name="attack">ATTAQUE</string>
+    <string name="deadlock">Plus de coup possible : la manche se termine au premier arrivé ou au chrono.</string>
+    <string name="attack_on_me">%1$s vous attaque ! +1 carte</string>
+    <string name="attack_between">%1$s attaque %2$s</string>
+    <string name="leave_title">Quitter la manche ?</string>
+    <string name="leave_message">La manche en cours sera perdue.</string>
+    <string name="stay">Rester</string>
+    <string name="leave">Quitter</string>
+
+    <string name="victory">VICTOIRE !</string>
+    <string name="round_over">FIN DE MANCHE</string>
+    <string name="victory_subtitle">Vous avez vidé votre pile en premier.</string>
+    <string name="timeout_subtitle">Temps écoulé : classement selon les cartes restantes.</string>
+    <string name="someone_first">%1$s a vidé sa pile en premier.</string>
+    <string name="duration_fmt">Durée : %1$02d:%2$02d</string>
+    <string name="unranked">Partie d\'entraînement : non classée</string>
+    <string name="replay">REJOUER</string>
+    <string name="menu">MENU</string>
+</resources>

@@ -1,0 +1,4 @@
+// Fichier racine : les versions des plugins sont déclarées ici.
+plugins {
+    id 'com.android.application' version '9.1.1' apply false
+}

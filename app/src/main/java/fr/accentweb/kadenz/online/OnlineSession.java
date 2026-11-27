@@ -16,17 +16,14 @@ public final class OnlineSession {
 
     private OnlineSession() {}
 
-    public static final String NOT_CONFIGURED =
-            "Le mode en ligne n'est pas encore configuré : ajoutez le fichier google-services.json (voir le README).";
-
     /** @param nameOrNull pseudo à enregistrer (null = garder celui du serveur, ou en créer un par défaut) */
     public static void ensure(Context context, final String nameOrNull, final Callback cb) {
-        if (!Firebases.isConfigured(context)) { cb.onError(NOT_CONFIGURED); return; }
+        if (!Firebases.isConfigured(context)) { cb.onError(ErrorKeys.NOT_CONFIGURED); return; }
         FirebaseUser user = Firebases.auth().getCurrentUser();
         if (user != null) { loadProfile(nameOrNull, cb); return; }
         Firebases.auth().signInAnonymously()
                 .addOnSuccessListener(r -> loadProfile(nameOrNull, cb))
-                .addOnFailureListener(e -> cb.onError("Connexion impossible. Vérifiez votre réseau et réessayez."));
+                .addOnFailureListener(e -> cb.onError(ErrorKeys.CONNECTION_FAILED));
     }
 
     private static void loadProfile(String nameOrNull, final Callback cb) {

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formule et exemples du classement : identiques dans toutes les langues (symboles et chiffres).
+     Les exemples sont calculés avec le code réel du serveur (functions/src/rating.js). -->
+<resources>
+    <string name="rules_math" translatable="false">μ  = (r − 1000) / 173.7178
+φ  = RD / 173.7178
+g(φ) = 1 / √(1 + 3·φ² / π²)
+E  = 1 / (1 + e^(−g(φⱼ)·(μ − μⱼ)))
+v  = [ Σ g(φⱼ)² · E · (1 − E) ]⁻¹
+φ′ = 1 / √( 1/(φ² + σ′²) + 1/v )
+μ′ = μ + φ′² · Σ g(φⱼ) · (s − E)
+r′ = 173.7178 · μ′ + 1000
+RD′ = 173.7178 · φ′
+
+r = 1000, RD = 350, σ = 0.06, τ = 0.5 (start)
+s = 1 | 0.5 | 0  (ahead | tie | behind)</string>
+    <string name="rules_source" translatable="false">Glickman, “Example of the Glicko-2 system” (2013)</string>
+</resources>

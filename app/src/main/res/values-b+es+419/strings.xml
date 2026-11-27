@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delete_message">Esto borra de forma definitiva tu perfil, nivel, XP, monedas, clasificación y estadísticas de nuestros servidores, y restablece el juego en este celular. No se puede deshacer.</string>
+    <string name="rules_fair_text">Cada jugador recibe su propia baraja, mezclada a partir de la misma semilla del servidor, y las barajas casi imposibles de terminar se descartan para todos. Tu partida se ejecuta en tu celular, así que el retraso nunca decide una jugada. Los empates entre llegadas casi simultáneas se resuelven por el tiempo de juego, no por quién tenía mejor red.</string>
+    <string name="settings">Configuración</string>
+    <string name="desc_settings">Configuración</string>
+</resources>

@@ -4,14 +4,15 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.animation.ObjectAnimator;
 import android.os.SystemClock;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.database.DataSnapshot;
@@ -34,6 +35,7 @@ import fr.accentweb.kadenz.session.Difficulty;
 import fr.accentweb.kadenz.session.GameSession;
 import fr.accentweb.kadenz.session.LocalTrainingNetwork;
 import fr.accentweb.kadenz.session.PlayerInfo;
+import fr.accentweb.kadenz.session.TrainingSetup;
 import fr.accentweb.kadenz.session.RoundResult;
 
 import java.util.ArrayList;
@@ -47,6 +49,7 @@ import java.util.Map;
  */
 public class GameActivity extends AppCompatActivity implements BoardView.Listener, GameSession.Listener {
     public static final String EXTRA_ONLINE_CODE = "onlineCode";
+    public static final String EXTRA_DIFFICULTY = "difficulty";   // indice dans Difficulty (entraînement)
     private static final long TRAINING_COUNTDOWN_MS = 3200;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -55,6 +58,7 @@ public class GameActivity extends AppCompatActivity implements BoardView.Listene
     private GaugeView gauge;
     private TextView timerText, tickerText, countdownText, countdownLabel;
     private View countdownOverlay;
+    private AttackFxView fx;
     private Button attackButton;
 
     private AndroidTime androidTime;
@@ -83,11 +87,14 @@ public class GameActivity extends AppCompatActivity implements BoardView.Listene
         countdownLabel = findViewById(R.id.tvCountdownLabel);
         countdownOverlay = findViewById(R.id.countdownOverlay);
         attackButton = findViewById(R.id.btnAttack);
+        fx = findViewById(R.id.attackFx);
 
         board.setListener(this);
         board.setInputEnabled(false);
         attackButton.setEnabled(false);
-        attackButton.setOnClickListener(v -> { if (session != null && session.attack()) updateHud(); });
+        attackButton.setOnClickListener(v -> {
+            if (session != null && session.attack()) { updateHud(); playOutgoingFx(session.lastAttackTarget()); }
+        });
         findViewById(R.id.btnMenu).setOnClickListener(v -> confirmLeave());
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() { confirmLeave(); }
@@ -105,10 +112,8 @@ public class GameActivity extends AppCompatActivity implements BoardView.Listene
         long seed = System.nanoTime();
         clock = androidTime;
         PlayerInfo me = new PlayerInfo("me", getString(R.string.you), false, 0);
-        List<LocalTrainingNetwork.BotSpec> bots = new ArrayList<>();
-        bots.add(new LocalTrainingNetwork.BotSpec(new PlayerInfo("bot1", "Alex", true, 1), Difficulty.NORMAL));
-        bots.add(new LocalTrainingNetwork.BotSpec(new PlayerInfo("bot2", "Maria", true, 2), Difficulty.HARD));
-        bots.add(new LocalTrainingNetwork.BotSpec(new PlayerInfo("bot3", "Tom", true, 3), Difficulty.EASY));
+        int level = Math.max(0, Math.min(Difficulty.values().length - 1, getIntent().getIntExtra(EXTRA_DIFFICULTY, Prefs.difficulty(this))));
+        List<LocalTrainingNetwork.BotSpec> bots = TrainingSetup.bots(Difficulty.values()[level]);
         List<PlayerInfo> table = new ArrayList<>();
         table.add(me);
         for (LocalTrainingNetwork.BotSpec b : bots) table.add(b.info);
@@ -162,7 +167,7 @@ public class GameActivity extends AppCompatActivity implements BoardView.Listene
 
         engine = GameEngine.forPlayer(st.seed, mine.playerIndex);          // même paquet que celui que le serveur rejouera
         FirebaseGameNetwork net = new FirebaseGameNetwork(onlineCode, uid, room, androidTime, serverClock);
-        net.setErrorHandler(this::showTicker);
+        net.setErrorHandler(msg -> showTicker(Ui.errorText(this, msg)));
         session = new GameSession(st.seed, me, table, engine, net, serverClock, this);
         board.setEngine(engine);
         race.setRows(session.liveRows());
@@ -196,9 +201,10 @@ public class GameActivity extends AppCompatActivity implements BoardView.Listene
                 return;
             }
             roundStarted = true;
+            String go = getString(R.string.go_label);
             countdownText.setTextColor(Palette.CORAL);
-            countdownText.setTextSize(96);
-            showOverlay("", "GO");
+            countdownText.setTextSize(go.length() <= 3 ? 96 : 60);        // "GO" est court, "СТАРТ!" ou "开始!" moins
+            showOverlay("", go);
             board.setInputEnabled(true);
             session.startAt(goAtMs);
             ui.post(ticker);
@@ -218,7 +224,7 @@ public class GameActivity extends AppCompatActivity implements BoardView.Listene
     private void updateHud() {
         long left = Math.max(0, GameConfig.ROUND_TIMEOUT_MS - session.elapsedMs());
         long sec = left / 1000;
-        timerText.setText(String.format(java.util.Locale.FRANCE, "%02d:%02d", sec / 60, sec % 60));
+        timerText.setText(String.format(java.util.Locale.ROOT, "%02d:%02d", sec / 60, sec % 60));
         gauge.setValue(engine.gauge());
         attackButton.setEnabled(session.canAttack());
         race.setRows(session.liveRows());
@@ -246,8 +252,40 @@ public class GameActivity extends AppCompatActivity implements BoardView.Listene
         if (session != null && !roundEnded && roundStarted) updateHud();
     }
 
-    @Override public void onAttackEvent(String fromName, String toName, boolean targetsMe) {
-        showTicker(targetsMe ? getString(R.string.attack_on_me, fromName) : getString(R.string.attack_between, fromName, toName));
+    @Override public void onAttackEvent(String fromId, String fromName, String toId, String toName, boolean targetsMe) {
+        if (targetsMe) {
+            showTicker(getString(R.string.attack_on_me, fromName));
+            fx.playIncoming(getString(R.string.fx_incoming), getString(R.string.fx_plus_one) + "  ·  " + fromName);
+            shakeBoard();
+        } else if (!fromId.equals(session.me().id)) {
+            showTicker(getString(R.string.attack_between, fromName, toName));     // entre deux adversaires
+        }
+        // une attaque de ma part : l'effet a déjà été joué au toucher du bouton (pas d'attente du serveur)
+    }
+
+    /** Le plateau tremble et le téléphone vibre brièvement : impossible de rater une attaque, même sans regarder le texte. */
+    private void shakeBoard() {
+        float d = Ui.dp(this, 1);
+        ObjectAnimator a = ObjectAnimator.ofFloat(board, "translationX", 0f, -14 * d, 14 * d, -10 * d, 10 * d, -5 * d, 5 * d, 0f);
+        a.setDuration(420);
+        a.start();
+        board.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+    }
+
+    /** Trait de lumière du bouton ATTAQUE vers la ligne de l'adversaire visé. */
+    private void playOutgoingFx(String targetId) {
+        if (targetId == null) return;
+        int idx = -1;
+        List<RoundResult.Row> rows = session.liveRows();
+        for (int i = 0; i < rows.size(); i++) if (rows.get(i).id.equals(targetId)) idx = i;
+        if (idx < 0) return;
+        int[] fxLoc = new int[2], btnLoc = new int[2], raceLoc = new int[2];
+        fx.getLocationInWindow(fxLoc);
+        attackButton.getLocationInWindow(btnLoc);
+        race.getLocationInWindow(raceLoc);
+        float fromX = btnLoc[0] - fxLoc[0] + attackButton.getWidth() / 2f, fromY = btnLoc[1] - fxLoc[1] + attackButton.getHeight() / 2f;
+        float toX = raceLoc[0] - fxLoc[0] + race.getWidth() * 0.5f, toY = raceLoc[1] - fxLoc[1] + race.rowCenterY(idx);
+        fx.playOutgoing(fromX, fromY, toX, toY, getString(R.string.fx_sent));
     }
 
     @Override public void onRoundEnded(RoundResult result) {
@@ -286,11 +324,12 @@ public class GameActivity extends AppCompatActivity implements BoardView.Listene
     // ------------------------------------------------------------------ sortie
 
     private void confirmLeave() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.leave_title)
-                .setMessage(online ? R.string.leave_message_online : R.string.leave_message)
-                .setNegativeButton(R.string.stay, null)
-                .setPositiveButton(R.string.leave, (d, w) -> finish())
+        KDialog.with(this)
+                .title(R.string.leave_title)
+                .message(online ? R.string.leave_message_online : R.string.leave_message)
+                .danger(true)
+                .negative(R.string.stay, null)
+                .positive(R.string.leave, this::finish)
                 .show();
     }
 

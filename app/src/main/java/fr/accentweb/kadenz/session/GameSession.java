@@ -28,7 +28,8 @@ public final class GameSession implements GameNetwork.Listener {
 
     public interface Listener {
         void onStateChanged();
-        void onAttackEvent(String fromName, String toName, boolean targetsMe);
+        /** Une attaque a lieu (envoyée par moi, reçue par moi, ou entre deux adversaires). Les identifiants servent aux effets visuels. */
+        void onAttackEvent(String fromId, String fromName, String toId, String toName, boolean targetsMe);
         void onRoundEnded(RoundResult result);
     }
 
@@ -60,6 +61,7 @@ public final class GameSession implements GameNetwork.Listener {
     private long frozenElapsed = -1;
     private long waitingSince;
     private long lastAttackAt = Long.MIN_VALUE / 2;
+    private String lastTarget;
 
     public GameSession(long seed, PlayerInfo me, List<PlayerInfo> everyone, GameEngine engine,
                        GameNetwork net, Clock clock, Listener listener) {
@@ -153,9 +155,10 @@ public final class GameSession implements GameNetwork.Listener {
         String target = pickTarget();
         if (!engine.tryConsumeAttack()) return false;
         lastAttackAt = elapsedMs();
+        lastTarget = target;
         net.sendAttack(me.id, target);
         // En ligne, l'événement revient du serveur : on ne l'annonce pas deux fois.
-        if (!net.isAuthoritative()) listener.onAttackEvent(me.name, entries.get(target).info.name, false);
+        if (!net.isAuthoritative()) listener.onAttackEvent(me.id, me.name, target, entries.get(target).info.name, false);
         listener.onStateChanged();
         return true;
     }
@@ -199,7 +202,7 @@ public final class GameSession implements GameNetwork.Listener {
                 net.sendProgress(me.id, mine.remaining, elapsedMs());
             }
         }
-        listener.onAttackEvent(from.info.name, to.info.name, targetsMe);
+        listener.onAttackEvent(fromId, from.info.name, toId, to.info.name, targetsMe);
         listener.onStateChanged();
     }
 
@@ -266,6 +269,9 @@ public final class GameSession implements GameNetwork.Listener {
     }
 
     // ------------------------------------------------------------------ lecture pour l'UI
+
+    /** Cible de ma dernière attaque (pour l'effet visuel immédiat, sans attendre l'écho du serveur). */
+    public String lastAttackTarget() { return lastTarget; }
 
     public GameEngine engine() { return engine; }
     public PlayerInfo me()     { return me; }

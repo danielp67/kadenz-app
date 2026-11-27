@@ -2,7 +2,12 @@ package fr.accentweb.kadenz.online;
 
 import com.google.firebase.functions.FirebaseFunctionsException;
 
-/** Messages d'erreur lisibles par le joueur. Les messages métier du serveur ("Code introuvable"...) sont conservés tels quels. */
+import java.util.Map;
+
+/**
+ * Transforme une exception en CLÉ d'erreur (voir ErrorKeys) que l'interface traduit dans la langue du joueur.
+ * Le serveur joint la clé à chaque erreur métier (details.key) ; les autres cas sont déduits du code technique.
+ */
 final class OnlineErrors {
     private OnlineErrors() {}
 
@@ -12,20 +17,21 @@ final class OnlineErrors {
 
     static String message(Exception e) {
         if (e instanceof FirebaseFunctionsException) {
-            switch (((FirebaseFunctionsException) e).getCode()) {
+            FirebaseFunctionsException fe = (FirebaseFunctionsException) e;
+            Object details = fe.getDetails();
+            if (details instanceof Map) {
+                Object key = ((Map<?, ?>) details).get("key");
+                if (key instanceof String && !((String) key).isEmpty()) return ErrorKeys.of((String) key);
+            }
+            switch (fe.getCode()) {
                 case UNAVAILABLE:
-                case DEADLINE_EXCEEDED:
-                    return "Connexion impossible. Vérifiez votre réseau et réessayez.";
-                case UNAUTHENTICATED:
-                    return "Connexion au serveur impossible. Réessayez.";
+                case DEADLINE_EXCEEDED: return ErrorKeys.CONNECTION_FAILED;
+                case UNAUTHENTICATED:   return ErrorKeys.AUTH_FAILED;
                 case INTERNAL:
-                case UNKNOWN:
-                    return "Erreur du serveur. Réessayez dans un instant.";
-                default:
-                    String m = e.getMessage();
-                    return m != null && !m.isEmpty() ? m : "Une erreur est survenue.";
+                case UNKNOWN:           return ErrorKeys.SERVER_ERROR;
+                default:                return ErrorKeys.GENERIC;
             }
         }
-        return "Connexion impossible. Vérifiez votre réseau et réessayez.";
+        return ErrorKeys.CONNECTION_FAILED;
     }
 }

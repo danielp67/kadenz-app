@@ -133,13 +133,13 @@ public class LobbyActivity extends AppCompatActivity {
         if (state.isHost(myUid)) {
             OnlineApi.startGame(code, new OnlineApi.Callback<Map<String, Object>>() {
                 @Override public void onSuccess(Map<String, Object> v) { /* la room passe en PLAYING : render() lance la partie */ }
-                @Override public void onError(String message, String c) { Ui.toast(LobbyActivity.this, message); render(); }
+                @Override public void onError(String message, String c) { Ui.toast(LobbyActivity.this, Ui.errorText(LobbyActivity.this, message)); render(); }
             });
         } else {
             boolean next = !state.player(myUid).ready;
             OnlineApi.setReady(code, next, new OnlineApi.Callback<Boolean>() {
                 @Override public void onSuccess(Boolean v) { }
-                @Override public void onError(String message, String c) { Ui.toast(LobbyActivity.this, message); render(); }
+                @Override public void onError(String message, String c) { Ui.toast(LobbyActivity.this, Ui.errorText(LobbyActivity.this, message)); render(); }
             });
         }
     }

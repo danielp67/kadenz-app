@@ -81,6 +81,6 @@ public class PrivateRoomActivity extends AppCompatActivity {
     private void setBusyError(String message) {
         setBusy(false, "");
         statusText.setTextColor(Palette.CORAL);
-        statusText.setText(message);
+        statusText.setText(Ui.errorText(this, message));
     }
 }

@@ -29,6 +29,7 @@ public class TutorialActivity extends AppCompatActivity implements BoardView.Lis
     private GaugeView gauge;
     private Button attackButton, nextButton;
     private TextView titleText, bodyText, stepText, tickerText;
+    private AttackFxView fx;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -43,6 +44,7 @@ public class TutorialActivity extends AppCompatActivity implements BoardView.Lis
         bodyText = findViewById(R.id.tvCoachText);
         stepText = findViewById(R.id.tvStep);
         tickerText = findViewById(R.id.tvTicker);
+        fx = findViewById(R.id.attackFx);
 
         board.setEngine(script.engine());
         board.setListener(this);
@@ -51,6 +53,12 @@ public class TutorialActivity extends AppCompatActivity implements BoardView.Lis
         nextButton.setOnClickListener(v -> { script.onNext(); render(); });
         attackButton.setOnClickListener(v -> {
             if (script.onAttack()) {
+                int[] f = new int[2], b = new int[2];
+                fx.getLocationInWindow(f);
+                attackButton.getLocationInWindow(b);
+                // l'adversaire fictif est "en haut de l'écran" : le trait de lumière y monte
+                fx.playOutgoing(b[0] - f[0] + attackButton.getWidth() / 2f, b[1] - f[1] + attackButton.getHeight() / 2f,
+                        fx.getWidth() / 2f, Ui.dp(this, 70), getString(R.string.fx_sent));
                 tickerText.setText(R.string.tuto_attack_done);
                 ui.postDelayed(() -> tickerText.setText(""), 2500);
                 render();

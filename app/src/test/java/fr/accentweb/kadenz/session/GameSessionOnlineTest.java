@@ -32,9 +32,9 @@ public class GameSessionOnlineTest {
     }
 
     private static final class Rec implements GameSession.Listener {
-        RoundResult result; int attackEvents, onMe;
+        RoundResult result; int attackEvents, onMe; String lastTo;
         @Override public void onStateChanged() {}
-        @Override public void onAttackEvent(String f, String t, boolean me) { attackEvents++; if (me) onMe++; }
+        @Override public void onAttackEvent(String fi, String f, String ti, String t, boolean me) { attackEvents++; lastTo = ti; if (me) onMe++; }
         @Override public void onRoundEnded(RoundResult r) { result = r; }
     }
 
@@ -143,8 +143,10 @@ public class GameSessionOnlineTest {
         assertTrue(s.attack());
         assertEquals(Arrays.asList("me>b1"), net.attacks);
         assertEquals(0, rec.attackEvents);       // l'annonce viendra de l'événement serveur
+        assertEquals("b1", s.lastAttackTarget());                  // de quoi lancer l'effet visuel sans attendre le serveur
         net.l.onAttack("me", "b1");
         assertEquals(1, rec.attackEvents);
+        assertEquals("b1", rec.lastTo);
     }
 
     @Test public void anIncomingAttackAddsTheDeterministicMalusCard() {

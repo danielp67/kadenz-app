@@ -54,11 +54,13 @@ public class ResultActivity extends AppCompatActivity {
         int myRank = 0;
         for (int i = 0; i < mine.length; i++) if (mine[i]) myRank = i;
 
-        ((VictoryBadgeView) findViewById(R.id.badge)).setState(won, myRank);
+        String[] placeTitles = getResources().getStringArray(R.array.place_titles);    // 4 joueurs maximum : une phrase par place, bien traduite
+        String[] placeBadges = getResources().getStringArray(R.array.place_badges);
+        int placeIdx = Math.min(myRank, placeTitles.length - 1);
+        ((VictoryBadgeView) findViewById(R.id.badge)).setState(won, placeBadges[placeIdx]);
         TextView title = findViewById(R.id.tvResultTitle);
         TextView subtitle = findViewById(R.id.tvResultSubtitle);
-        title.setText(won ? getString(R.string.victory)
-                : myRank == 0 ? getString(R.string.first_place) : getString(R.string.place_title, myRank + 1));
+        title.setText(won ? getString(R.string.victory) : placeTitles[placeIdx]);
         title.setTextColor(won ? Palette.GOLD : Palette.TEXT);
         if (won) subtitle.setText(R.string.victory_subtitle);
         else if (timedOut) subtitle.setText(R.string.timeout_subtitle);
@@ -66,7 +68,7 @@ public class ResultActivity extends AppCompatActivity {
 
         long sec = duration / 1000;
         ((TextView) findViewById(R.id.tvDuration)).setText(
-                String.format(Locale.FRANCE, getString(R.string.duration_fmt), sec / 60, sec % 60));
+                String.format(Locale.ROOT, getString(R.string.duration_fmt), sec / 60, sec % 60));
 
         LinearLayout list = findViewById(R.id.rankingList);
         LayoutInflater inflater = LayoutInflater.from(this);

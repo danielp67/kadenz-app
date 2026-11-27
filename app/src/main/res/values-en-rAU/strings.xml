@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rules_board_text">Top left, the Main Pile: only its top card is playable. Next to it, the Stock (tap to draw) and the Discard. At the top right, 4 Foundations, one per colour. Below, 4 Tableau columns. Each colour also has its own shape (circle, triangle, square, diamond), so the game stays readable if you are colourblind.</string>
+    <string name="rules_play_text">A Foundation takes the next card of its colour: 1, then 2, then 3… up to 10. A Tableau column takes a card exactly one lower than its top card (a 4 on a 5), whatever the colour, and any card if the column is empty. When the Stock is empty, tapping it turns the Discard over, in the same order. An illegal move is simply refused: no penalty.</string>
+    <string name="tuto_foundation1_text">At the top right, 4 Foundations go up by colour: 1, then 2, then 3… Tap the teal 1 on your pile to send it to its Foundation.</string>
+    <string name="tuto_tableau_text">This red 4 can’t go up. Tap it: the possible spots light up. Place it on the 5 in the Tableau: stack in descending order, colour doesn’t matter.</string>
+</resources>

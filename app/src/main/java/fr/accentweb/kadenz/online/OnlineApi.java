@@ -67,5 +67,8 @@ public final class OnlineApi {
         call("reportFinish", data("code", code, "finishedAtMs", finishedAtMs, "actions", actions, "log", log, "malus", malus), ignoring(cb));
     }
 
+    /** Supprime le compte et toutes les données du joueur côté serveur (profil, classements, file d'attente, compte d'authentification). */
+    public static void deleteAccount(Callback<Boolean> cb) { call("deleteAccount", data(), ignoring(cb)); }
+
     public static void finalizeRound(String code, Callback<Boolean> cb) { call("finalizeRound", data("code", code), ignoring(cb)); }
 }

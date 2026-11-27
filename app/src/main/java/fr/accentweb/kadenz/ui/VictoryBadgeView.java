@@ -18,9 +18,10 @@ public class VictoryBadgeView extends View {
     public VictoryBadgeView(Context c) { super(c); }
     public VictoryBadgeView(Context c, AttributeSet a) { super(c, a); }
 
-    public void setState(boolean winner, int rankZeroBased) {
+    /** @param placeText la place, déjà traduite et mise en forme (ex. "2e", "2nd", "第2") */
+    public void setState(boolean winner, String placeText) {
         this.winner = winner;
-        this.place = rankZeroBased == 0 ? "1re" : (rankZeroBased + 1) + "e";
+        this.place = placeText == null ? "" : placeText;
         invalidate();
     }
 

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Definições</string>
+    <string name="desc_settings">Definições</string>
+    <string name="settings_name">Mudar nome de utilizador</string>
+    <string name="name_title">O seu nome de utilizador</string>
+    <string name="name_hint">Nome de utilizador</string>
+    <string name="name_message">Os outros jogadores vão vê-lo (de 2 a 16 caracteres).</string>
+    <string name="name_invalid">Nome de utilizador inválido: de 2 a 16 caracteres (letras, números, espaço, _ . -).</string>
+    <string name="err_name_invalid">Nome de utilizador inválido: de 2 a 16 caracteres (letras, números, espaço, _ . -).</string>
+    <string name="connecting">A ligar…</string>
+    <string name="creating_room">A criar a partida…</string>
+    <string name="joining_room">A entrar na partida…</string>
+    <string name="delete_working">A eliminar…</string>
+    <string name="waiting_result">A calcular a classificação…</string>
+    <string name="language_welcome_title">Escolha o seu idioma</string>
+    <string name="language_welcome_message">Pode alterá-lo a qualquer momento no seu perfil.</string>
+    <string name="connection_lost">Ligação perdida. Verifique a sua rede.</string>
+    <string name="err_connection_failed">Não foi possível ligar. Verifique a sua rede e tente novamente.</string>
+    <string name="err_auth_failed">Não foi possível ligar ao servidor. Tente novamente.</string>
+    <string name="leave_message_online">Ficará em último e a ronda continuará sem si.</string>
+    <string name="delete_account">Eliminar a minha conta</string>
+    <string name="delete_title">Eliminar a sua conta?</string>
+    <string name="delete_message">Isto elimina definitivamente o seu perfil, nível, XP, moedas, classificação e estatísticas dos nossos servidores e repõe o jogo neste telemóvel. Não é possível desfazer.</string>
+    <string name="delete_confirm">Eliminar tudo</string>
+    <string name="delete_done_title">Conta eliminada</string>
+    <string name="delete_done_message">Os seus dados foram apagados. O jogo vai fechar agora; abra-o de novo para começar do zero.</string>
+    <string name="tuto_combo_text">3 cartas jogadas seguidas sem comprar formam um combo: carrega a barra de ataque, na parte de baixo do ecrã.</string>
+    <string name="tuto_foundation1_text">No topo à direita, 4 Bases sobem por cor: 1, depois 2, depois 3… Toca no 1 turquesa da tua pilha para o enviar para a Base dele.</string>
+    <string name="tuto_foundation2_text">O 2 turquesa é agora a próxima carta na ordem. Toca nele.</string>
+    <string name="tuto_tableau_text">Este 4 vermelho não pode subir. Toca nele: os lugares possíveis iluminam-se. Coloca-o sobre o 5 da Mesa: empilha-se por ordem decrescente, a cor não importa.</string>
+    <string name="tuto_draw_text">O 8 roxo não tem lugar por agora. Toca no Monte (a pilha «K») para comprar uma carta.</string>
+    <string name="tuto_waste_text">A carta comprada aparece ao lado do Monte. O 3 turquesa pode subir para a Base dele: toca nele.</string>
+    <string name="tuto_attack_text">Barra cheia! Toca em ATAQUE: o adversário na frente recebe mais uma carta para despachar. (Numa partida a sério, são precisos 3 combos para a encher; aqui é uma oferta.)</string>
+    <string name="tuto_tableau2_text">O 9 amarelo vai sobre o 10 roxo da Mesa, um degrau abaixo. Toca nele e depois na coluna.</string>
+    <string name="tuto_tableau3_text">Agora o 8 roxo pode ir sobre o 9 amarelo. Toca nele e depois na coluna.</string>
+    <string name="tuto_goal_text">Esvazia a tua Pilha principal (no topo à esquerda) antes dos teus adversários. Cada um joga no seu próprio tabuleiro: ninguém te pode roubar uma carta.</string>
+    <string name="tuto_done_text">A ronda termina assim que um jogador esvazia a pilha, ou ao fim de 4 minutos: os outros são classificados pelas cartas que lhes restam. Agora é a tua vez!</string>
+    <string name="deadlock">Sem jogadas possíveis: a ronda termina quando alguém acabar ou o tempo esgotar.</string>
+    <string name="rules_fair_text">Cada jogador recebe o seu próprio baralho, baralhado a partir da mesma semente do servidor, e os baralhos quase impossíveis de terminar são descartados para todos. A sua partida corre no seu telemóvel, por isso a latência nunca decide uma jogada. Os empates entre chegadas quase simultâneas resolvem-se pelo tempo de jogo, não por quem tinha a rede mais rápida.</string>
+    <string name="rules_board_text">No topo à esquerda, a Pilha principal: só a carta de cima pode ser jogada. Ao lado, o Monte (toque para comprar) e o Descarte. No topo à direita, 4 Bases, uma por cor. Em baixo, 4 colunas da Mesa. Cada cor tem também a sua própria forma (círculo, triângulo, quadrado, losango), por isso o jogo continua legível se tiver daltonismo.</string>
+    <string name="rules_data_text">Guardamos apenas o seu nome de utilizador, o seu nível e as suas estatísticas, e a sua classificação se jogar partidas classificativas. Pode eliminar a sua conta e tudo isto a qualquer momento no seu Perfil.</string>
+</resources>

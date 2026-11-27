@@ -46,14 +46,14 @@ public class QuickMatchActivity extends AppCompatActivity {
 
         OnlineSession.ensure(this, Prefs.name(this), new OnlineSession.Callback() {
             @Override public void onReady(String uid, Profile profile) { poll(); tick(); }
-            @Override public void onError(String message) { statusText.setText(message); statusText.setTextColor(Palette.CORAL); }
+            @Override public void onError(String message) { statusText.setText(Ui.errorText(QuickMatchActivity.this, message)); statusText.setTextColor(Palette.CORAL); }
         });
     }
 
     private void tick() {
         if (matched || finishing) return;
         long s = (System.currentTimeMillis() - startedAt) / 1000;
-        timerText.setText(String.format(java.util.Locale.FRANCE, "%d:%02d", s / 60, s % 60));
+        timerText.setText(String.format(java.util.Locale.ROOT, "%d:%02d", s / 60, s % 60));
         handler.postDelayed(this::tick, 500);
     }
 
@@ -81,7 +81,7 @@ public class QuickMatchActivity extends AppCompatActivity {
             }
             @Override public void onError(String message, String code) {
                 inFlight = false;
-                detailText.setText(message);               // coupure réseau passagère : on réessaie
+                detailText.setText(Ui.errorText(QuickMatchActivity.this, message));   // coupure réseau passagère : on réessaie
                 handler.postDelayed(QuickMatchActivity.this::poll, POLL_MS + 1500);
             }
         });

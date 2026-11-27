@@ -17,8 +17,8 @@ android {
         applicationId "fr.accentweb.kadenz"
         minSdk 24
         targetSdk 36
-        versionCode 2
-        versionName "0.2.0"
+        versionCode 3
+        versionName "0.3.0"
 
         // Pour développer contre l'émulateur Firebase :  ./gradlew installDebug -PkadenzEmulator=true
         // (l'émulateur Android joint votre PC via 10.0.2.2)
@@ -46,8 +46,7 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
 
     // Firebase (multijoueur en ligne). Les versions sont gérées par le BoM.
-    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
-    implementation("com.google.firebase:firebase-analytics")
+    implementation platform('com.google.firebase:firebase-bom:35.0.2')
     implementation 'com.google.firebase:firebase-auth'
     implementation 'com.google.firebase:firebase-database'
     implementation 'com.google.firebase:firebase-functions'

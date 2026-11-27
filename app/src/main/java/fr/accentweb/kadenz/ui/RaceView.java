@@ -8,6 +8,7 @@ import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.view.View;
 
+import fr.accentweb.kadenz.R;
 import fr.accentweb.kadenz.engine.GameConfig;
 import fr.accentweb.kadenz.session.RoundResult;
 
@@ -40,6 +41,9 @@ public class RaceView extends View {
     }
 
     private float rowH() { return 40 * dp; }
+
+    /** Centre vertical de la ligne du joueur n°index (pour viser sa ligne avec l'effet d'attaque). */
+    public float rowCenterY(int index) { return index * rowH() + 2 * dp + rowH() / 2f; }
 
     @Override protected void onMeasure(int wSpec, int hSpec) {
         int w = View.MeasureSpec.getSize(wSpec);
@@ -77,7 +81,7 @@ public class RaceView extends View {
                 float nameW = p.measureText(row.name);
                 r.set(nameX + nameW + 6 * dp, cy - 15 * dp, nameX + nameW + 26 * dp, cy - 3 * dp);
                 p.setColor(Palette.SURFACE_2); c.drawRoundRect(r, 4 * dp, 4 * dp, p);
-                text(c, "IA", r.centerX(), r.centerY(), 9 * dp, Palette.TEXT_DIM, true, Paint.Align.CENTER);
+                text(c, getContext().getString(R.string.bot_tag_short), r.centerX(), r.centerY(), 9 * dp, Palette.TEXT_DIM, true, Paint.Align.CENTER);
             }
             if (i == leader && best < GameConfig.MAIN_PILE_SIZE) {
                 p.setTextSize(13 * dp);
@@ -87,7 +91,7 @@ public class RaceView extends View {
 
             // cartes restantes
             int rem = row.finished ? 0 : row.cardsRemaining;
-            text(c, rem + (rem > 1 ? " cartes" : " carte"), w - 8 * dp, cy - 8 * dp, 12 * dp, Palette.TEXT_DIM, false, Paint.Align.RIGHT);
+            text(c, getResources().getQuantityString(R.plurals.cards_count, rem, rem), w - 8 * dp, cy - 8 * dp, 12 * dp, Palette.TEXT_DIM, false, Paint.Align.RIGHT);
 
             // barre de progression
             float bx0 = nameX, bx1 = w - 8 * dp, by = cy + 6 * dp, bh = 6 * dp;

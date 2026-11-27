@@ -7,10 +7,15 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:textColor">@color/kadenz_text</item>
         <item name="colorAccent">@color/kadenz_teal</item>
-        <item name="alertDialogTheme">@style/Theme.Kadenz.Dialog</item>
     </style>
-    <style name="Theme.Kadenz.Dialog" parent="Theme.AppCompat.Dialog.Alert">
-        <item name="android:background">@color/kadenz_surface</item>
+
+    <!-- Fenêtre des boîtes de dialogue (voir KDialog) : fond transparent, la boîte arrondie est dessinée par bg_dialog -->
+    <style name="Theme.Kadenz.DialogWindow" parent="Theme.AppCompat.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.75</item>
         <item name="colorAccent">@color/kadenz_teal</item>
     </style>
 
@@ -32,6 +37,10 @@
     <style name="Kadenz.Button.Secondary">
         <item name="android:background">@drawable/bg_btn_secondary</item>
         <item name="android:textColor">@color/btn_text_light</item>
+    </style>
+    <style name="Kadenz.Button.Danger">
+        <item name="android:background">@drawable/bg_btn_secondary</item>
+        <item name="android:textColor">@color/kadenz_coral</item>
     </style>
     <style name="Kadenz.Button.Teal">
         <item name="android:background">@drawable/bg_btn_teal</item>

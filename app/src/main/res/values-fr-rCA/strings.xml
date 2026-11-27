@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Paramètres</string>
+    <string name="settings_name">Changer de nom de joueur</string>
+    <string name="name_title">Votre nom de joueur</string>
+    <string name="name_hint">Nom de joueur</string>
+    <string name="name_message">Il sera visible par les autres joueurs (2 à 16 caractères).</string>
+    <string name="name_invalid">Nom de joueur invalide : 2 à 16 caractères (lettres, chiffres, espace, _ . -).</string>
+    <string name="err_name_invalid">Nom de joueur invalide : 2 à 16 caractères (lettres, chiffres, espace, _ . -).</string>
+    <string name="share_message">Joins ma partie KADENZ! Code : %1$s</string>
+    <string name="tuto_foundation1_text">En haut à droite, 4 Fondations montent par couleur : 1, puis 2, puis 3… Appuyez sur le 1 turquoise de votre pile pour l’envoyer en Fondation.</string>
+    <string name="tuto_foundation2_text">Le 2 turquoise est maintenant la carte suivante dans l’ordre. Appuyez dessus.</string>
+    <string name="tuto_tableau_text">Ce 4 rouge ne peut pas monter. Appuyez dessus : les places possibles s’éclairent. Déposez-le sur le 5 du Tableau : on empile en ordre décroissant, la couleur n’a pas d’importance.</string>
+    <string name="tuto_draw_text">Le 8 violet n’a aucune place pour l’instant. Appuyez sur le Stock (la pile « K ») pour piger une carte.</string>
+    <string name="tuto_waste_text">La carte pigée apparaît à côté du Stock. Le 3 turquoise peut monter en Fondation : appuyez dessus.</string>
+    <string name="tuto_draw2_title">Pigez encore</string>
+    <string name="tuto_draw2_text">Il reste des cartes à jouer. Pigez une nouvelle carte.</string>
+    <string name="tuto_tableau2_text">Le 9 jaune se dépose sur le 10 violet du Tableau, un cran en dessous. Appuyez dessus, puis sur la colonne.</string>
+    <string name="tuto_tableau3_text">Le 8 violet peut maintenant se déposer sur le 9 jaune. Appuyez dessus, puis sur la colonne.</string>
+    <string name="hint_all_ready">Tout le monde est prêt!</string>
+    <string name="match_found">Adversaires trouvés!</string>
+    <string name="tuto_offer_title">Nouveau sur KADENZ?</string>
+    <string name="victory">VICTOIRE!</string>
+    <string name="tuto_done_title">Bravo!</string>
+</resources>

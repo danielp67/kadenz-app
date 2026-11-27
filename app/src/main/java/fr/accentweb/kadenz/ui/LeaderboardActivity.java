@@ -13,6 +13,7 @@ import com.google.firebase.database.DataSnapshot;
 
 import fr.accentweb.kadenz.R;
 import fr.accentweb.kadenz.online.Firebases;
+import fr.accentweb.kadenz.online.Leagues;
 import fr.accentweb.kadenz.online.OnlineSession;
 import fr.accentweb.kadenz.online.Profile;
 
@@ -39,7 +40,7 @@ public class LeaderboardActivity extends AppCompatActivity {
         statusText.setText(R.string.connecting);
         OnlineSession.ensure(this, Prefs.name(this).isEmpty() ? null : Prefs.name(this), new OnlineSession.Callback() {
             @Override public void onReady(String uid, Profile profile) { load(uid, profile.season); }
-            @Override public void onError(String message) { statusText.setText(message); statusText.setTextColor(Palette.CORAL); }
+            @Override public void onError(String message) { statusText.setText(Ui.errorText(LeaderboardActivity.this, message)); statusText.setTextColor(Palette.CORAL); }
         });
     }
 
@@ -85,12 +86,5 @@ public class LeaderboardActivity extends AppCompatActivity {
         }
     }
 
-    /** Mêmes seuils que le serveur (kadenz-back/functions/src/config.js, LEAGUES). */
-    static String leagueOf(long rating) {
-        if (rating < 1100) return "BRONZE";
-        if (rating < 1250) return "ARGENT";
-        if (rating < 1400) return "OR";
-        if (rating < 1550) return "PLATINE";
-        return "DIAMANT";
-    }
+    static String leagueOf(long rating) { return Leagues.idOf(rating); }
 }

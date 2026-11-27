@@ -97,6 +97,12 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Effets d'attaque (reçue / envoyée) : ne capte aucun appui -->
+    <fr.accentweb.kadenz.ui.AttackFxView
+        android:id="@+id/attackFx"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
     <!-- Compte à rebours de la DA -->
     <LinearLayout
         android:id="@+id/countdownOverlay"

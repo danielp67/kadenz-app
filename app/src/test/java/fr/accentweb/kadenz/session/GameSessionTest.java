@@ -18,7 +18,7 @@ public class GameSessionTest {
         RoundResult result;
         int attacksOnMe, attackEvents;
         @Override public void onStateChanged() {}
-        @Override public void onAttackEvent(String f, String t, boolean me) { attackEvents++; if (me) attacksOnMe++; }
+        @Override public void onAttackEvent(String fi, String f, String ti, String t, boolean me) { attackEvents++; if (me) attacksOnMe++; }
         @Override public void onRoundEnded(RoundResult r) { result = r; }
     }
 

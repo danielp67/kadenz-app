@@ -4,9 +4,14 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import java.util.Map;
 
+import fr.accentweb.kadenz.online.OnlineApi;
+import fr.accentweb.kadenz.online.OnlineSession;
 import fr.accentweb.kadenz.BuildConfig;
 import fr.accentweb.kadenz.R;
 import fr.accentweb.kadenz.online.Firebases;
@@ -20,18 +25,23 @@ public class MainActivity extends AppCompatActivity {
 
     private static boolean languagePrompted, tutorialOffered;     // une seule fois par lancement de l'app
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private TextView quotaWarning;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         Fonts.apply(findViewById(android.R.id.content));
 
-        findViewById(R.id.btnPlay).setOnClickListener(v -> requireOnline(QuickMatchActivity.class));
-        findViewById(R.id.btnPrivate).setOnClickListener(v -> requireOnline(PrivateRoomActivity.class));
+        findViewById(R.id.btnPlay).setOnClickListener(v ->
+                checkQuotaAndOpen(QuickMatchActivity.class));
+
+        findViewById(R.id.btnPrivate).setOnClickListener(v ->
+                checkQuotaAndOpen(PrivateRoomActivity.class));
         findViewById(R.id.btnTraining).setOnClickListener(v -> chooseDifficulty());
         findViewById(R.id.btnProfile).setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
         findViewById(R.id.btnStats).setOnClickListener(v -> requireOnline(LeaderboardActivity.class));
         findViewById(R.id.btnSettings).setOnClickListener(v -> showSettings());
+        quotaWarning = findViewById(R.id.tvQuotaWarning);
     }
 
     @Override protected void onResume() {
@@ -59,6 +69,35 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
+    private void checkQuotaAndOpen(Class<?> target) {
+        quotaWarning.setVisibility(View.GONE);
+
+        if (!Firebases.isConfigured(this)) {
+            requireOnline(target);
+            return;
+        }
+
+        OnlineApi.getOnlineQuota(new OnlineApi.Callback<Map<String, Object>>() {
+            @Override
+            public void onSuccess(Map<String, Object> data) {
+                int remaining = ((Number) data.get("remaining")).intValue();
+
+                if (remaining <= 0) {
+                    quotaWarning.setText(R.string.daily_limit_reached);
+                    quotaWarning.setVisibility(View.VISIBLE);
+                    return;
+                }
+
+                requireOnline(target);
+            }
+
+            @Override
+            public void onError(String message, String code) {
+                // En cas d'erreur réseau, on laisse le backend décider.
+                requireOnline(target);
+            }
+        });
+    }
     /** Les modes en ligne exigent Firebase et un pseudo ; sinon on l'explique au lieu de planter. */
     private void requireOnline(final Class<?> target) {
         if (!Firebases.isConfigured(this)) {

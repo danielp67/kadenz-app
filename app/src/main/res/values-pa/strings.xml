@@ -230,6 +230,9 @@
     <string name="err_finish_data_invalid">ਰਾਊਂਡ ਦੇ ਅੰਤ ਦਾ ਡਾਟਾ ਗਲਤ ਹੈ।</string>
     <string name="err_room_create_failed">ਗੇਮ ਨਹੀਂ ਬਣਾਈ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="err_public_forbidden">ਸਿਰਫ਼ ਨਿੱਜੀ ਗੇਮਾਂ ਹੱਥੀਂ ਬਣਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ।</string>
+    <string name="online_games_quota">ਆਨਲਾਈਨ ਗੇਮਾਂ</string>
+    <string name="online_games_remaining">ਅੱਜ %2$d ਵਿੱਚੋਂ %1$d ਗੇਮਾਂ ਬਾਕੀ ਹਨ</string>
+    <string name="daily_limit_reached">ਅੱਜ ਦੀ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ ਹੈ। ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਆਓ!</string>
     <plurals name="cards_count">
         <item quantity="one">%d ਪੱਤਾ</item>
         <item quantity="other">%d ਪੱਤੇ</item>

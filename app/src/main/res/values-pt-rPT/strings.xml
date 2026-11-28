@@ -40,4 +40,7 @@
     <string name="rules_fair_text">Cada jogador recebe o seu próprio baralho, baralhado a partir da mesma semente do servidor, e os baralhos quase impossíveis de terminar são descartados para todos. A sua partida corre no seu telemóvel, por isso a latência nunca decide uma jogada. Os empates entre chegadas quase simultâneas resolvem-se pelo tempo de jogo, não por quem tinha a rede mais rápida.</string>
     <string name="rules_board_text">No topo à esquerda, a Pilha principal: só a carta de cima pode ser jogada. Ao lado, o Monte (toque para comprar) e o Descarte. No topo à direita, 4 Bases, uma por cor. Em baixo, 4 colunas da Mesa. Cada cor tem também a sua própria forma (círculo, triângulo, quadrado, losango), por isso o jogo continua legível se tiver daltonismo.</string>
     <string name="rules_data_text">Guardamos apenas o seu nome de utilizador, o seu nível e as suas estatísticas, e a sua classificação se jogar partidas classificativas. Pode eliminar a sua conta e tudo isto a qualquer momento no seu Perfil.</string>
+    <string name="online_games_quota">Jogos online</string>
+    <string name="online_games_remaining">Ainda tem %1$d de %2$d jogos disponíveis hoje</string>
+    <string name="daily_limit_reached">Atingiu o limite diário. Volte amanhã!</string>
 </resources>

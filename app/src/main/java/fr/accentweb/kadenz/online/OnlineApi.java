@@ -43,6 +43,9 @@ public final class OnlineApi {
         call("ensureProfile", nameOrNull == null ? data() : data("name", nameOrNull), cb);
     }
 
+    public static void getOnlineQuota(Callback<Map<String, Object>> cb) {
+        call("getOnlineQuota", data(), cb);
+    }
     public static void createRoom(Callback<Map<String, Object>> cb) { call("createRoom", data(), cb); }
 
     public static void joinRoom(String code, Callback<Map<String, Object>> cb) { call("joinRoom", data("code", code), cb); }

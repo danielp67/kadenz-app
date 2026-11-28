@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -18,6 +19,8 @@ import fr.accentweb.kadenz.online.OnlineApi;
 import fr.accentweb.kadenz.online.OnlineSession;
 import fr.accentweb.kadenz.online.Profile;
 
+import java.util.Map;
+
 /**
  * Profil : pseudo, niveau, ligue, statistiques, LANGUE du jeu, règles, et suppression du compte.
  * Fonctionne aussi sans connexion (langue, pseudo local, suppression des données du téléphone).
@@ -25,9 +28,13 @@ import fr.accentweb.kadenz.online.Profile;
 public class ProfileActivity extends AppCompatActivity {
 
     private AvatarView avatar;
-    private TextView nameText, levelText, xpText, leagueText, ratingText, gamesText, winsText, coinsText, statusText, languageValue;
+    private TextView nameText, levelText, xpText, leagueText, ratingText,
+            gamesText, winsText, coinsText, statusText, languageValue,
+            quotaText, quotaCount;
+
     private ImageView leagueBadge;
-    private View xpFill, xpTrack, deleteButton;
+
+    private View xpFill, xpTrack, quotaFill, quotaTrack, deleteButton;
     private boolean busy;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +57,10 @@ public class ProfileActivity extends AppCompatActivity {
         xpFill = findViewById(R.id.xpFill);
         xpTrack = findViewById(R.id.xpTrack);
         deleteButton = findViewById(R.id.btnDelete);
+        quotaText = findViewById(R.id.tvOnlineQuota);
+        quotaCount = findViewById(R.id.tvOnlineQuotaCount);
+        quotaFill = findViewById(R.id.quotaFill);
+        quotaTrack = findViewById(R.id.quotaTrack);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnEditName).setOnClickListener(v ->
@@ -84,6 +95,60 @@ public class ProfileActivity extends AppCompatActivity {
         });
     }
 
+    private void loadOnlineQuota() {
+        if (!Firebases.isConfigured(this) || OnlineSession.uid() == null) {
+            quotaText.setVisibility(View.GONE);
+            quotaCount.setVisibility(View.GONE);
+            quotaTrack.setVisibility(View.GONE);
+            return;
+        }
+
+        quotaText.setVisibility(View.VISIBLE);
+        quotaCount.setVisibility(View.VISIBLE);
+        quotaTrack.setVisibility(View.VISIBLE);
+
+        quotaCount.setText("...");
+        quotaText.setText(R.string.connecting);
+
+        OnlineApi.getOnlineQuota(new OnlineApi.Callback<Map<String, Object>>() {
+            @Override
+            public void onSuccess(Map<String, Object> data) {
+                int remaining = ((Number) data.get("remaining")).intValue();
+                int limit = ((Number) data.get("limit")).intValue();
+
+                quotaCount.setText(remaining + " / " + limit);
+
+                quotaText.setText(getString(
+                        R.string.online_games_remaining,
+                        remaining,
+                        limit
+                ));
+
+                // La barre représente les parties restantes
+                quotaTrack.post(() -> {
+                    int trackWidth = quotaTrack.getWidth();
+
+                    if (trackWidth <= 0) return;
+
+                    float ratio = limit > 0
+                            ? Math.max(0f, Math.min(1f, remaining / (float) limit))
+                            : 0f;
+
+                    ViewGroup.LayoutParams params = quotaFill.getLayoutParams();
+                    params.width = Math.round(trackWidth * ratio);
+                    quotaFill.setLayoutParams(params);
+                });
+            }
+
+            @Override
+            public void onError(String message, String code) {
+                quotaText.setVisibility(View.GONE);
+                quotaCount.setVisibility(View.GONE);
+                quotaTrack.setVisibility(View.GONE);
+            }
+        });
+    }
+
     private void show(final Profile p) {
         statusText.setText("");
         Prefs.setName(this, p.name);
@@ -102,6 +167,7 @@ public class ProfileActivity extends AppCompatActivity {
             lp.width = Math.max(1, (int) (xpTrack.getWidth() * p.levelProgress()));
             xpFill.setLayoutParams(lp);
         });
+        loadOnlineQuota();
     }
 
     // ------------------------------------------------------------------ suppression du compte

@@ -230,6 +230,9 @@
     <string name="err_finish_data_invalid">Недопустимые данные завершения раунда.</string>
     <string name="err_room_create_failed">Не удалось создать игру. Повторите попытку.</string>
     <string name="err_public_forbidden">Вручную можно создавать только частные игры.</string>
+    <string name="online_games_quota">Онлайн-игры</string>
+    <string name="online_games_remaining">Сегодня осталось %1$d из %2$d игр</string>
+    <string name="daily_limit_reached">Дневной лимит исчерпан. Возвращайтесь завтра!</string>
     <plurals name="cards_count">
         <item quantity="one">%d карта</item>
         <item quantity="few">%d карты</item>

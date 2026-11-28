@@ -230,6 +230,9 @@
     <string name="err_finish_data_invalid">Datos de fin de ronda no válidos.</string>
     <string name="err_room_create_failed">No se pudo crear la partida. Inténtalo de nuevo.</string>
     <string name="err_public_forbidden">Solo se pueden crear partidas privadas a mano.</string>
+    <string name="online_games_quota">Partidas en línea</string>
+    <string name="online_games_remaining">Te quedan %1$d de %2$d partidas hoy</string>
+    <string name="daily_limit_reached">Has alcanzado el límite diario. ¡Vuelve mañana!</string>
     <plurals name="cards_count">
         <item quantity="one">%d carta</item>
         <item quantity="many">%d de cartas</item>

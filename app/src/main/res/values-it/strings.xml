@@ -230,6 +230,9 @@
     <string name="err_finish_data_invalid">Dati di fine manche non validi.</string>
     <string name="err_room_create_failed">Impossibile creare la partita. Riprova.</string>
     <string name="err_public_forbidden">Solo le partite private si creano a mano.</string>
+    <string name="online_games_quota">Partite online</string>
+    <string name="online_games_remaining">Ti restano %1$d partite su %2$d per oggi</string>
+    <string name="daily_limit_reached">Hai raggiunto il limite giornaliero. Torna domani!</string>
     <plurals name="cards_count">
         <item quantity="one">%d carta</item>
         <item quantity="many">%d di carte</item>

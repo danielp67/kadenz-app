@@ -230,6 +230,9 @@
     <string name="err_finish_data_invalid">回合结束数据无效。</string>
     <string name="err_room_create_failed">无法创建游戏。请重试。</string>
     <string name="err_public_forbidden">只能手动创建私人游戏。</string>
+    <string name="online_games_quota">在线游戏</string>
+    <string name="online_games_remaining">今天还剩 %1$d / %2$d 场游戏</string>
+    <string name="daily_limit_reached">今日次数已用完，明天再来吧！</string>
     <plurals name="cards_count">
         <item quantity="one">%d 张牌</item>
         <item quantity="other">%d 张牌</item>

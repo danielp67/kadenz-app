@@ -230,6 +230,9 @@
     <string name="err_finish_data_invalid">Données de fin de manche invalides.</string>
     <string name="err_room_create_failed">Impossible de créer la partie. Réessayez.</string>
     <string name="err_public_forbidden">Seules les parties privées se créent à la main.</string>
+    <string name="online_games_quota">Parties en ligne</string>
+    <string name="online_games_remaining">Il vous reste %1$d partie(s) sur %2$d aujourd\'hui</string>
+    <string name="daily_limit_reached">Limite quotidienne atteinte. Revenez demain !</string>
     <plurals name="cards_count">
         <item quantity="one">%d carte</item>
         <item quantity="many">%d de cartes</item>

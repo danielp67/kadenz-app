@@ -92,8 +92,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showSettings() {
-        CharSequence[] items = {getString(R.string.settings_tutorial), getString(R.string.settings_rules), getString(R.string.settings_language),
-                getString(R.string.settings_name), getString(R.string.settings_about)};
+        CharSequence[] items = {"🎓 " +getString(R.string.settings_tutorial), "📖 " + getString(R.string.settings_rules), "🌐 " + getString(R.string.settings_language),
+                "\uD83D\uDC64 " + getString(R.string.settings_name), "ℹ\uFE0F " + getString(R.string.settings_about)};
         KDialog.with(this)
                 .title(R.string.settings)
                 .items(items, null, -1, which -> {

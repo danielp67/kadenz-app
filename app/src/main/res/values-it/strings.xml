@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">KADENZ</string>
     <string name="tagline">GIOCA. PENSA. ANTICIPA.</string>
     <string name="play">GIOCA</string>
     <string name="private_game">PARTITA PRIVATA</string>

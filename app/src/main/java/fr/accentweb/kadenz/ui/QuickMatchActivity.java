@@ -75,6 +75,14 @@ public class QuickMatchActivity extends AppCompatActivity {
                     finish();
                     return;
                 }
+
+                if ("TIMEOUT".equals(r.get("status"))) {
+                    finishing = true;
+                    statusText.setText(R.string.match_not_found);
+                    detailText.setText(R.string.match_try_later);
+                    return;
+                }
+
                 Object w = r.get("window");
                 detailText.setText(getString(R.string.search_detail, w instanceof Number ? ((Number) w).intValue() : 100));
                 handler.postDelayed(QuickMatchActivity.this::poll, POLL_MS);

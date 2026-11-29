@@ -233,6 +233,8 @@
     <string name="online_games_quota">Онлайн-игры</string>
     <string name="online_games_remaining">Сегодня осталось %1$d из %2$d игр</string>
     <string name="daily_limit_reached">Дневной лимит исчерпан. Возвращайтесь завтра!</string>
+    <string name="match_not_found">Игроки не найдены</string>
+    <string name="match_try_later">Время поиска истекло через 90 секунд. Попробуйте позже.</string>
     <plurals name="cards_count">
         <item quantity="one">%d карта</item>
         <item quantity="few">%d карты</item>

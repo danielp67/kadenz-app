@@ -233,6 +233,8 @@
     <string name="online_games_quota">ਆਨਲਾਈਨ ਗੇਮਾਂ</string>
     <string name="online_games_remaining">ਅੱਜ %2$d ਵਿੱਚੋਂ %1$d ਗੇਮਾਂ ਬਾਕੀ ਹਨ</string>
     <string name="daily_limit_reached">ਅੱਜ ਦੀ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ ਹੈ। ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਆਓ!</string>
+    <string name="match_not_found">ਕੋਈ ਖਿਡਾਰੀ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="match_try_later">ਖੋਜ 90 ਸਕਿੰਟਾਂ ਤੋਂ ਵੱਧ ਸਮਾਂ ਲੈ ਗਈ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <plurals name="cards_count">
         <item quantity="one">%d ਪੱਤਾ</item>
         <item quantity="other">%d ਪੱਤੇ</item>

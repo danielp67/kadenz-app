@@ -233,6 +233,8 @@
     <string name="online_games_quota">Partidas en línea</string>
     <string name="online_games_remaining">Te quedan %1$d de %2$d partidas hoy</string>
     <string name="daily_limit_reached">Has alcanzado el límite diario. ¡Vuelve mañana!</string>
+    <string name="match_not_found">No se encontraron jugadores</string>
+    <string name="match_try_later">La búsqueda ha superado los 90 segundos. Inténtalo de nuevo más tarde.</string>
     <plurals name="cards_count">
         <item quantity="one">%d carta</item>
         <item quantity="many">%d de cartas</item>

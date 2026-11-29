@@ -21,11 +21,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Classement de la saison en cours : les 50 meilleurs, classés par niveau (Glicko-2, calculé par le serveur). */
+/** Classement de la saison en cours : les 50 meilleurs. */
 public class LeaderboardActivity extends AppCompatActivity {
 
     private LinearLayout list;
     private TextView statusText, seasonText;
+    private Profile currentProfile;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,17 +40,61 @@ public class LeaderboardActivity extends AppCompatActivity {
 
         statusText.setText(R.string.connecting);
         OnlineSession.ensure(this, Prefs.name(this).isEmpty() ? null : Prefs.name(this), new OnlineSession.Callback() {
-            @Override public void onReady(String uid, Profile profile) { load(uid, profile.season); }
-            @Override public void onError(String message) { statusText.setText(Ui.errorText(LeaderboardActivity.this, message)); statusText.setTextColor(Palette.CORAL); }
+            @Override public void onReady(String uid, Profile profile) {
+                currentProfile = profile;
+                updateSeasonLabel();
+                load(uid, profile.season);
+            }
+
+            @Override public void onError(String message) {
+                statusText.setText(Ui.errorText(LeaderboardActivity.this, message));
+                statusText.setTextColor(Palette.CORAL);
+            }
         });
     }
 
+    private void updateSeasonLabel() {
+        if (currentProfile == null) return;
+
+        int days = currentProfile.seasonDaysRemaining(System.currentTimeMillis());
+        String label = getString(R.string.season_fmt, currentProfile.season);
+        if (days >= 0) {
+            label += "  ·  " + getResources().getQuantityString(
+                    R.plurals.season_days_remaining, days, days);
+        }
+        seasonText.setText(label);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (currentProfile != null) {
+            updateSeasonLabel();
+            seasonText.postDelayed(seasonTicker, 60_000L);
+        }
+    }
+
+    private final Runnable seasonTicker = new Runnable() {
+        @Override public void run() {
+            if (isFinishing() || isDestroyed()) return;
+            updateSeasonLabel();
+            seasonText.postDelayed(this, 60_000L);
+        }
+    };
+
+    @Override protected void onPause() {
+        seasonText.removeCallbacks(seasonTicker);
+        super.onPause();
+    }
+
     private void load(final String myUid, String season) {
-        seasonText.setText(getString(R.string.season_fmt, season));
+        updateSeasonLabel();
         Firebases.database().getReference("leaderboard").child(season)
                 .orderByChild("rating").limitToLast(50).get()
                 .addOnSuccessListener(snap -> show(snap, myUid))
-                .addOnFailureListener(e -> { statusText.setText(R.string.connection_lost); statusText.setTextColor(Palette.CORAL); });
+                .addOnFailureListener(e -> {
+                    statusText.setText(R.string.connection_lost);
+                    statusText.setTextColor(Palette.CORAL);
+                });
     }
 
     private void show(DataSnapshot snap, String myUid) {

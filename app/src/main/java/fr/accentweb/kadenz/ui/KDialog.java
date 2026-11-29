@@ -64,7 +64,7 @@ public final class KDialog {
             return positiveAction(res, () -> { if (r != null) r.run(); return true; });
         }
         public Builder positiveAction(int res, Action a) { this.positiveText = activity.getString(res); this.positive = a; return this; }
-
+        public Builder positiveAction(CharSequence text, Action a) { this.positiveText = text; this.positive = a; return this; }
         public Builder negative(int res, final Runnable r) {
             this.negativeText = activity.getString(res);
             this.negative = () -> { if (r != null) r.run(); return true; };

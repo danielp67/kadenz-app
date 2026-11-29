@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+
 import android.view.View;
 import android.widget.TextView;
 
@@ -11,9 +12,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.Map;
 
 import fr.accentweb.kadenz.online.OnlineApi;
-import fr.accentweb.kadenz.online.OnlineSession;
 import fr.accentweb.kadenz.BuildConfig;
 import fr.accentweb.kadenz.R;
+import fr.accentweb.kadenz.online.AppUpdateManager;
 import fr.accentweb.kadenz.online.Firebases;
 import fr.accentweb.kadenz.session.Difficulty;
 
@@ -23,9 +24,13 @@ import fr.accentweb.kadenz.session.Difficulty;
  */
 public class MainActivity extends AppCompatActivity {
 
-    private static boolean languagePrompted, tutorialOffered;     // une seule fois par lancement de l'app
+    private static boolean languagePrompted, tutorialOffered;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private TextView quotaWarning;
+    private boolean updateCheckInProgress = false;
+    private boolean startupPromptsHandled = false;
+    private boolean updateCheckFinished = false;
+    private int updateCheckGeneration = 0;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -44,20 +49,58 @@ public class MainActivity extends AppCompatActivity {
         quotaWarning = findViewById(R.id.tvQuotaWarning);
     }
 
-    @Override protected void onResume() {
+    @Override
+    protected void onResume() {
         super.onResume();
+
+        if (startupPromptsHandled) return;
+
+        if (updateCheckFinished) {
+            continueStartupIfResumed();
+            return;
+        }
+
+        if (updateCheckInProgress) return;
+
+        updateCheckInProgress = true;
+        final int generation = ++updateCheckGeneration;
+
+        AppUpdateManager.check(this, () -> {
+            if (generation != updateCheckGeneration) return;
+
+            updateCheckInProgress = false;
+            updateCheckFinished = true;
+
+            continueStartupIfResumed();
+        });
+    }
+
+    private void continueStartupIfResumed() {
+        if (!updateCheckFinished
+                || startupPromptsHandled
+                || isFinishing()
+                || isDestroyed()
+                || !getLifecycle().getCurrentState()
+                .isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+            return;
+        }
+
+        updateCheckFinished = false;
+        startupPromptsHandled = true;
+        continueStartup();
+    }
+    private void continueStartup() {
         if (!Prefs.languageChosen(this)) {
             if (!languagePrompted) {
                 languagePrompted = true;
-                // Si la langue change, l'écran est recréé et c'est son onResume qui proposera le tutoriel ;
-                // sinon (même langue), on le propose ici après un court délai. Dans les deux cas, une seule fois.
-                LanguageUi.showDialog(this, true, () -> handler.postDelayed(this::offerTutorial, 400));
+                LanguageUi.showDialog(this, true,
+                        () -> handler.postDelayed(this::offerTutorial, 400));
             }
             return;
         }
+
         offerTutorial();
     }
-
     private void offerTutorial() {
         if (isFinishing() || isDestroyed() || Prefs.tutorialDone(this) || tutorialOffered) return;
         tutorialOffered = true;
@@ -114,7 +157,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** Niveau des adversaires IA : un début trop dur décourage, on laisse le joueur choisir (et on retient son choix). */
+    /** Niveau des adversaires IA : on laisse le joueur choisir et on retient son choix. */
     private void chooseDifficulty() {
         CharSequence[] names = {getString(R.string.diff_easy), getString(R.string.diff_normal), getString(R.string.diff_hard), getString(R.string.diff_expert)};
         CharSequence[] details = {getString(R.string.diff_easy_desc), getString(R.string.diff_normal_desc), getString(R.string.diff_hard_desc), getString(R.string.diff_expert_desc)};
@@ -154,6 +197,17 @@ public class MainActivity extends AppCompatActivity {
                 .positive(R.string.settings_rules, () -> startActivity(new Intent(this, RulesActivity.class)))
                 .negative(R.string.ok, null)
                 .show();
+    }
+
+    @Override
+    protected void onPause() {
+        if (!startupPromptsHandled) {
+            updateCheckGeneration++;
+            updateCheckInProgress = false;
+            updateCheckFinished = false;
+        }
+
+        super.onPause();
     }
 
     @Override protected void onDestroy() {

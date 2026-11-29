@@ -46,6 +46,10 @@ public final class OnlineApi {
     public static void getOnlineQuota(Callback<Map<String, Object>> cb) {
         call("getOnlineQuota", data(), cb);
     }
+
+    public static void getUpdateInfo(int versionCode, Callback<Map<String, Object>> cb) {
+        call("getUpdateInfo", data("versionCode", versionCode), cb);
+    }
     public static void createRoom(Callback<Map<String, Object>> cb) { call("createRoom", data(), cb); }
 
     public static void joinRoom(String code, Callback<Map<String, Object>> cb) { call("joinRoom", data("code", code), cb); }

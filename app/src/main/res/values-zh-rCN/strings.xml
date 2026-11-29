@@ -237,4 +237,7 @@
         <item quantity="one">%d 张牌</item>
         <item quantity="other">%d 张牌</item>
     </plurals>
+    <plurals name="season_days_remaining">
+        <item quantity="other">还剩 %d 天</item>
+    </plurals>
 </resources>

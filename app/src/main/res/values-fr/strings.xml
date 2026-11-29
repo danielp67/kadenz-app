@@ -238,4 +238,8 @@
         <item quantity="many">%d de cartes</item>
         <item quantity="other">%d cartes</item>
     </plurals>
+    <plurals name="season_days_remaining">
+        <item quantity="one">Il reste %d jour</item>
+        <item quantity="other">Il reste %d jours</item>
+    </plurals>
 </resources>

@@ -234,8 +234,15 @@
     <string name="online_games_quota">Online games</string>
     <string name="online_games_remaining">%1$d / %2$d games remaining today</string>
     <string name="daily_limit_reached">Daily limit reached. Come back tomorrow!</string>
+    <string name="app_update_title">Update required</string>
+    <string name="app_update_message">A new version is available. Please update the app to continue.</string>
+    <string name="app_update_button">Update</string>
     <plurals name="cards_count">
         <item quantity="one">%d card</item>
         <item quantity="other">%d cards</item>
+    </plurals>
+    <plurals name="season_days_remaining">
+        <item quantity="one">%d day remaining</item>
+        <item quantity="other">%d days remaining</item>
     </plurals>
 </resources>
